@@ -24,7 +24,7 @@ Projeto avaliativo da disciplina **FACET-SNP-319 – Introdução ao Desenvolvim
 
 1. Baixe ou clone este repositório:
    ```bash
-   git clone https://github.com/SEU-USUARIO/cafe-ipe.git
+   git clone https://github.com/3blocos/cafe-ipe.git
    ```
 2. Abra a pasta do projeto.
 3. Dê dois cliques no arquivo **`index.html`** (ele abre no navegador). Não é necessário servidor nem instalação.
