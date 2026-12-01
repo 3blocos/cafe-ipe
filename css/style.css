@@ -1,0 +1,1158 @@
+/* ==========================================================
+   Café Ipê — folha de estilos principal
+   Visual limpo e minimalista: muito espaço em branco,
+   títulos grandes, cantos arredondados e menu translúcido.
+   ----------------------------------------------------------
+   1. Variáveis (tema claro e tema escuro) e reset
+   2. Elementos base
+   3. Utilitários e botões
+   4. Cabeçalho e navegação (flexbox + position: sticky)
+   5. Seção inicial (hero)
+   6. Sobre (grid + flexbox)
+   7. Cardápio: filtros (flexbox) e grade (grid)
+   8. Pedido (formulário)
+   9. Visite (tabela)
+   10. Rodapé
+   11. Responsividade (media queries)
+   12. Impressão (@media print)
+   ========================================================== */
+
+
+/* ---------- 1. Variáveis e reset ---------- */
+:root {
+  --fundo: #fbfbfd;
+  --fundo-alt: #f5f5f7;
+  --superficie: #ffffff;
+  --texto: #1d1d1f;
+  --texto-suave: #6e6e73;
+  --borda: #d2d2d7;
+  --destaque: #a2580c;          /* caramelo/café */
+  --destaque-hover: #87470a;
+  --texto-no-destaque: #ffffff;
+  --ipe: #f5b800;               /* amarelo do ipê */
+  --sucesso: #1f7a3a;
+  --sucesso-fundo: #e8f5ec;
+  --erro: #c4271c;
+  --erro-fundo: #fdecea;
+  --nav-fundo: rgba(251, 251, 253, 0.72);
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.07);
+  --sombra-forte: 0 4px 12px rgba(0, 0, 0, 0.06), 0 20px 48px rgba(0, 0, 0, 0.12);
+  --raio: 14px;
+  --raio-grande: 24px;
+  --fonte: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Tema escuro: ativado pelo JavaScript com data-tema="escuro" no <html> */
+[data-tema="escuro"] {
+  --fundo: #000000;
+  --fundo-alt: #161617;
+  --superficie: #1d1d1f;
+  --texto: #f5f5f7;
+  --texto-suave: #a1a1a6;
+  --borda: #424245;
+  --destaque: #f0a54a;
+  --destaque-hover: #ffbe6e;
+  --texto-no-destaque: #1d1d1f;
+  --sucesso: #5fd38a;
+  --sucesso-fundo: #12301c;
+  --erro: #ff7b70;
+  --erro-fundo: #3a1512;
+  --nav-fundo: rgba(22, 22, 23, 0.72);
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --sombra-forte: 0 8px 30px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+/* ---------- 2. Elementos base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--texto);
+  background-color: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--destaque);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Foco bem visível para quem navega pelo teclado (Tab) */
+a:focus,
+button:focus,
+input:focus,
+select:focus {
+  outline: 3px solid var(--ipe);
+  outline-offset: 3px;
+}
+
+/* Seletor de atributo: compensa o menu fixo ao clicar nos links internos */
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+
+/* ---------- 3. Utilitários e botões ---------- */
+.container {
+  width: min(1100px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.secao {
+  padding: 6rem 0;
+}
+
+.secao-alternada {
+  background-color: var(--fundo-alt);
+}
+
+/* Pequeno rótulo acima dos títulos */
+.eyebrow {
+  margin-bottom: 0.6rem;
+  color: var(--destaque);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Pseudoelemento: bolinha amarela (flor de ipê) antes do rótulo */
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--ipe);
+  vertical-align: middle;
+}
+
+.texto-intro {
+  max-width: 62ch;
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+}
+
+.painel {
+  padding: 2rem;
+  border-radius: var(--raio-grande);
+  background-color: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: scale(1.03);
+}
+
+.btn-primario {
+  background-color: var(--destaque);
+  color: var(--texto-no-destaque);
+}
+
+.btn-primario:hover {
+  background-color: var(--destaque-hover);
+}
+
+.btn-secundario {
+  border-color: var(--borda);
+  background-color: transparent;
+  color: var(--texto);
+}
+
+.btn-secundario:hover {
+  background-color: var(--fundo-alt);
+}
+
+/* Link com seta no estilo "Saiba mais ›" */
+.link-seta {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.link-seta::after {
+  content: " ›";
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.link-seta:hover::after {
+  transform: translateX(4px);
+}
+
+
+/* ---------- 4. Cabeçalho e navegação ---------- */
+.topo {
+  position: sticky; /* o menu acompanha a rolagem da página */
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--borda);
+  background-color: var(--nav-fundo);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px); /* efeito de vidro fosco */
+}
+
+.topo-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 56px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--texto);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.marca:hover {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Combinador de filho: apenas os links dos itens do menu */
+.menu > li > a {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.menu > li > a:hover,
+.menu > li > a:focus {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+/* Pseudoelemento: sublinhado animado no hover/focus */
+.menu > li > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--ipe);
+  transition: width 0.25s;
+}
+
+.menu > li > a:hover::after,
+.menu > li > a:focus::after {
+  width: 100%;
+}
+
+.contador-pedido {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-left: 0.15rem;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background-color: var(--ipe);
+  color: #1d1d1f;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-tema {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background-color: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-tema:hover {
+  background-color: var(--fundo-alt);
+}
+
+.icone-tema {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+
+/* ---------- 5. Seção inicial (hero) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 0 4rem;
+  text-align: center;
+}
+
+/* Pseudoelemento: brilho amarelo suave atrás do título */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  width: 720px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(245, 184, 0, 0.28), rgba(245, 184, 0, 0));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative; /* fica acima do brilho decorativo */
+}
+
+.hero h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* Texto com gradiente, do caramelo ao amarelo-ipê */
+.gradiente {
+  background: linear-gradient(90deg, var(--destaque) 0%, var(--ipe) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  max-width: 40ch;
+  margin: 0 auto 2rem;
+  color: var(--texto-suave);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.botoes-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.hero-imagem {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-forte);
+}
+
+
+/* ---------- 6. Sobre ---------- */
+.sobre-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.sobre-imagem {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--raio-grande);
+}
+
+.diferenciais {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diferenciais > li {
+  flex: 1 1 240px;
+  padding: 2rem;
+  border-radius: var(--raio-grande);
+  background-color: var(--fundo-alt);
+}
+
+/* Pseudoelemento: ícone de check antes do título de cada diferencial */
+.diferenciais h3::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background-color: var(--ipe);
+  color: #1d1d1f;
+  font-size: 1rem;
+}
+
+.diferenciais p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 7. Cardápio ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.campo-busca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+label {
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Seletores de atributo para os campos */
+input[type="search"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background-color: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="search"] {
+  border-radius: 999px;
+}
+
+input[type="search"]:hover,
+input[type="number"]:hover,
+select:hover {
+  border-color: var(--texto-suave);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--destaque);
+  outline-offset: 1px;
+}
+
+/* Botões de categoria no estilo "controle segmentado" */
+.botoes-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.btn-filtro {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-filtro:hover {
+  background-color: var(--fundo-alt);
+  color: var(--texto);
+}
+
+.btn-filtro.ativo {
+  background-color: var(--texto);
+  color: var(--fundo);
+}
+
+.contador-resultado {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Grid: cartões do cardápio */
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  position: relative; /* referência para o selo posicionado */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  background-color: var(--superficie);
+  box-shadow: var(--sombra);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Garante que o atributo hidden (usado pelo filtro) esconda o cartão */
+.card[hidden] {
+  display: none;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-forte);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+/* Selo com efeito de vidro, posicionado sobre a foto */
+.selo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #1d1d1f;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.card-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.35rem;
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.card-corpo h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Combinador de filho: só a descrição, não o preço */
+.card-corpo > p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.categoria {
+  color: var(--destaque);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.preco {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.btn-adicionar {
+  padding: 0.45rem 1rem;
+  background-color: var(--destaque);
+  color: var(--texto-no-destaque);
+  font-size: 0.85rem;
+}
+
+.btn-adicionar:hover {
+  background-color: var(--destaque-hover);
+}
+
+.btn-adicionar.confirmado {
+  background-color: var(--sucesso);
+  color: var(--texto-no-destaque);
+}
+
+.sem-resultado {
+  margin-top: 1rem;
+  padding: 3rem 2rem;
+  border: 2px dashed var(--borda);
+  border-radius: var(--raio-grande);
+  text-align: center;
+}
+
+
+/* ---------- 8. Pedido ---------- */
+.pedido-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* Campo com erro (classe adicionada pelo JavaScript) */
+input.campo-invalido,
+select.campo-invalido {
+  border-color: var(--erro);
+  background-color: var(--erro-fundo);
+}
+
+.mensagem {
+  margin: 1.1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Esconde a caixa de mensagem enquanto ela estiver vazia */
+.mensagem:empty {
+  display: none;
+}
+
+.mensagem.erro {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+
+.mensagem.sucesso {
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+
+.lista-pedido {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-pedido li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.lista-pedido small {
+  color: var(--texto-suave);
+}
+
+.pedido-vazio {
+  color: var(--texto-suave);
+}
+
+.btn-remover {
+  flex-shrink: 0;
+  padding: 0.3rem 0.75rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--fundo-alt);
+  color: var(--erro);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-remover:hover {
+  background-color: var(--erro);
+  color: var(--superficie);
+}
+
+.totais {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0;
+  margin: 0 0 0.5rem;
+}
+
+.totais dt {
+  color: var(--texto-suave);
+}
+
+.totais dd {
+  margin: 0;
+  padding-left: 1rem;
+  text-align: right;
+}
+
+.totais .total {
+  margin-top: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--borda);
+  color: var(--texto);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.aviso-desconto {
+  min-height: 1.6em;
+  color: var(--sucesso);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+
+/* ---------- 9. Visite ---------- */
+.visite-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.tabela-horarios {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  background-color: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.tabela-horarios caption {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.tabela-horarios th,
+.tabela-horarios td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+}
+
+.tabela-horarios thead th {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tabela-horarios tbody tr:last-child th,
+.tabela-horarios tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-horarios tbody tr:hover {
+  background-color: var(--fundo-alt);
+}
+
+address {
+  margin-bottom: 1rem;
+  font-style: normal;
+}
+
+.endereco p {
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 10. Rodapé ---------- */
+.rodape {
+  padding: 3rem 0 2rem;
+  border-top: 1px solid var(--borda);
+  background-color: var(--fundo-alt);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.rodape-colunas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.rodape h2 {
+  margin-bottom: 0.6rem;
+  color: var(--texto);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.rodape ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rodape li {
+  margin-bottom: 0.3rem;
+}
+
+.creditos-final {
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.8rem;
+}
+
+
+/* ---------- 11. Responsividade ---------- */
+
+/* Computadores grandes */
+@media (min-width: 1280px) {
+  .hero {
+    padding-top: 7rem;
+  }
+}
+
+/* Notebooks e tablets na horizontal */
+@media (max-width: 1024px) {
+  .grade-produtos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .menu {
+    gap: 0.25rem 1.2rem;
+  }
+}
+
+/* Tablets e celulares grandes */
+@media (max-width: 768px) {
+  .topo {
+    position: static; /* no celular o menu ocupa duas linhas, então não fica fixo */
+  }
+
+  /* Marca e botão de tema na 1ª linha, menu na 2ª linha */
+  .topo-conteudo {
+    flex-wrap: wrap;
+    padding: 0.6rem 0;
+  }
+
+  .topo nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .menu {
+    gap: 0.1rem 1.1rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 0;
+  }
+
+  .secao {
+    padding: 4rem 0;
+  }
+
+  .hero {
+    padding: 3.5rem 0 3rem;
+  }
+
+  .botoes-hero {
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-imagem {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sobre-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .diferenciais {
+    margin-top: 2.5rem;
+  }
+
+  .grade-produtos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .pedido-layout,
+  .visite-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celulares (ex.: 360px) */
+@media (max-width: 480px) {
+  .container {
+    width: min(1100px, 100% - 2rem);
+  }
+
+  .grade-produtos {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .campo-busca {
+    flex-basis: auto;
+    max-width: none;
+  }
+
+  .botoes-filtro {
+    justify-content: center;
+    border-radius: var(--raio-grande);
+  }
+
+  .btn-filtro {
+    padding: 0.45rem 0.8rem;
+  }
+
+  .botoes-hero .btn-primario {
+    width: 100%;
+  }
+
+  .painel {
+    padding: 1.4rem;
+  }
+
+  .diferenciais > li {
+    padding: 1.5rem;
+  }
+
+  .rodape-colunas {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .tabela-horarios th,
+  .tabela-horarios td {
+    padding: 0.75rem;
+  }
+}
+
+
+/* ---------- 12. Impressão ---------- */
+@media print {
+  /* Oculta navegação e elementos interativos */
+  .topo nav,
+  .btn-tema,
+  .botoes-hero,
+  .filtros,
+  .contador-resultado,
+  .sem-resultado,
+  .btn-adicionar,
+  .secao-pedido,
+  .sobre-imagem {
+    display: none;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  h1,
+  h2,
+  h3,
+  .marca,
+  .gradiente {
+    color: #000000;
+  }
+
+  .gradiente {
+    background: none;
+  }
+
+  .topo {
+    position: static;
+    border: none;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .hero {
+    padding: 1rem 0;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .hero-imagem {
+    max-height: 6cm;
+    box-shadow: none;
+  }
+
+  .secao,
+  .secao-alternada {
+    padding: 1rem 0;
+    background: none;
+  }
+
+  .sobre-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Na impressão, mostra o cardápio completo, mesmo se houver filtro */
+  .grade-produtos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5cm;
+  }
+
+  .card,
+  .card[hidden] {
+    display: flex;
+    border: 1px solid #999999;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .card img {
+    max-height: 3.5cm;
+  }
+
+  .selo {
+    border: 1px solid #000000;
+  }
+
+  .tabela-horarios {
+    box-shadow: none;
+  }
+
+  .rodape {
+    padding: 1rem 0;
+    border-top: 1px solid #999999;
+    background: none;
+    color: #000000;
+  }
+
+  .rodape h2,
+  .rodape a {
+    color: #000000;
+  }
+}

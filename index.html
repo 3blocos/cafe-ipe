@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café Ipê: cafeteria artesanal em Sinop-MT. Veja o cardápio, filtre os itens e monte seu pedido.">
+  <title>Café Ipê | Cafeteria artesanal em Sinop-MT</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO E NAVEGAÇÃO ========== -->
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#inicio" class="marca">
+        <img src="img/logo.svg" alt="Logotipo do Café Ipê: xícara de café sobre um círculo amarelo" width="28" height="28">
+        Café Ipê
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#pedido">Pedido <span class="contador-pedido" id="contador-pedido" aria-label="itens no pedido">0</span></a></li>
+          <li><a href="#visite">Visite</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn-tema" id="btn-tema" aria-pressed="false">
+        <span class="icone-tema" id="icone-tema" aria-hidden="true">☀</span>
+        <span id="texto-tema">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== APRESENTAÇÃO DO TEMA ========== -->
+    <section id="inicio" class="hero">
+      <div class="container hero-texto">
+        <p class="eyebrow">Cafeteria artesanal · Sinop-MT</p>
+        <h1>Café de verdade.<br><span class="gradiente">Feito na hora.</span></h1>
+        <p class="hero-sub">
+          Cafés especiais, sucos naturais e quitutes caseiros num cantinho tranquilo
+          para conversar, estudar ou trabalhar. Conheça o cardápio e monte o seu pedido por aqui.
+        </p>
+        <div class="botoes-hero">
+          <a href="#cardapio" class="btn btn-primario">Ver cardápio</a>
+          <a href="#pedido" class="link-seta">Montar pedido</a>
+        </div>
+      </div>
+      <div class="container">
+        <img class="hero-imagem" src="img/hero.jpg" alt="Mesa de cafeteria com xícaras de café com leite decoradas com desenhos na espuma e vasos de plantas" width="1600" height="1000">
+      </div>
+    </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section id="sobre" class="secao">
+      <div class="container">
+        <div class="sobre-layout">
+          <div>
+            <p class="eyebrow">Sobre nós</p>
+            <h2 class="titulo-secao">Um lugar para desacelerar.</h2>
+            <p class="texto-intro">
+              O Café Ipê nasceu com um objetivo simples: oferecer um lugar acolhedor para
+              estudantes, trabalhadores e famílias de Sinop tomarem um bom café.
+            </p>
+            <p class="texto-intro">
+              Trabalhamos com grãos de pequenos produtores, receitas caseiras e ingredientes
+              da região, como a castanha-do-pará.
+            </p>
+          </div>
+          <img class="sobre-imagem" src="img/sobre.jpg" alt="Balcão da cafeteria com máquina de espresso, xícaras empilhadas e cardápio escrito em um quadro-negro" width="1000" height="800">
+        </div>
+
+        <ul class="diferenciais">
+          <li>
+            <h3>Grãos selecionados</h3>
+            <p>Café 100% arábica de pequenos produtores, torrado toda semana.</p>
+          </li>
+          <li>
+            <h3>Feito na hora</h3>
+            <p>Salgados e doces preparados todos os dias na nossa cozinha.</p>
+          </li>
+          <li>
+            <h3>Espaço para estudar</h3>
+            <p>Wi-Fi gratuito, tomadas em todas as mesas e ambiente climatizado.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== CONTEÚDO PRINCIPAL: CARDÁPIO ========== -->
+    <section id="cardapio" class="secao secao-alternada">
+      <div class="container">
+        <p class="eyebrow">Cardápio</p>
+        <h2 class="titulo-secao">Escolha o seu favorito.</h2>
+
+        <div class="filtros">
+          <div class="campo-busca">
+            <label for="busca">Buscar no cardápio</label>
+            <input type="search" id="busca" placeholder="Ex.: café, pão de queijo..." autocomplete="off">
+          </div>
+
+          <div class="botoes-filtro" role="group" aria-label="Filtrar por categoria">
+            <button type="button" class="btn-filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="btn-filtro" data-filtro="quentes" aria-pressed="false">Quentes</button>
+            <button type="button" class="btn-filtro" data-filtro="geladas" aria-pressed="false">Geladas</button>
+            <button type="button" class="btn-filtro" data-filtro="salgados" aria-pressed="false">Salgados</button>
+            <button type="button" class="btn-filtro" data-filtro="doces" aria-pressed="false">Doces</button>
+          </div>
+        </div>
+
+        <p class="contador-resultado" id="contador-resultado" aria-live="polite">Mostrando 8 de 8 itens</p>
+
+        <div class="grade-produtos">
+
+          <article class="card" data-id="espresso" data-categoria="quentes" data-preco="6.50">
+            <img src="img/espresso.jpg" alt="Café espresso em um copinho de vidro sobre um pires com colher" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Bebida quente</span>
+              <h3>Espresso</h3>
+              <p>Café 100% arábica, torra média, extraído na hora. 50 ml.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 6,50</p>
+                <button type="button" class="btn btn-adicionar" data-id="espresso" aria-label="Adicionar Espresso ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="cappuccino" data-categoria="quentes" data-preco="11.00">
+            <span class="selo">Mais pedido</span>
+            <img src="img/cappuccino.jpg" alt="Xícara de cappuccino com desenho de coração na espuma, vista de cima sobre grãos de café" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Bebida quente</span>
+              <h3>Cappuccino cremoso</h3>
+              <p>Espresso, leite vaporizado, chocolate e um toque de canela. 200 ml.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 11,00</p>
+                <button type="button" class="btn btn-adicionar" data-id="cappuccino" aria-label="Adicionar Cappuccino cremoso ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="cafe-gelado" data-categoria="geladas" data-preco="14.00">
+            <span class="selo">Novo</span>
+            <img src="img/cafe-gelado.jpg" alt="Copo alto de café gelado com leite sobre o balcão" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Bebida gelada</span>
+              <h3>Café gelado com doce de leite</h3>
+              <p>Espresso gelado, leite, gelo e calda de doce de leite caseiro. 300 ml.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 14,00</p>
+                <button type="button" class="btn btn-adicionar" data-id="cafe-gelado" aria-label="Adicionar Café gelado com doce de leite ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="suco-laranja" data-categoria="geladas" data-preco="10.00">
+            <img src="img/suco-laranja.jpg" alt="Copo de suco de laranja com canudo azul em uma mesa ao ar livre" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Bebida gelada</span>
+              <h3>Suco de laranja natural</h3>
+              <p>Laranjas espremidas na hora, sem açúcar e sem conservantes. 400 ml.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 10,00</p>
+                <button type="button" class="btn btn-adicionar" data-id="suco-laranja" aria-label="Adicionar Suco de laranja natural ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="pao-de-queijo" data-categoria="salgados" data-preco="9.00">
+            <span class="selo">Mais pedido</span>
+            <img src="img/pao-de-queijo.jpg" alt="Prato com pães de queijo dourados ao lado de uma xícara de café" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Salgado</span>
+              <h3>Pão de queijo</h3>
+              <p>Porção com 6 unidades, assadas na hora com queijo meia cura.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 9,00</p>
+                <button type="button" class="btn btn-adicionar" data-id="pao-de-queijo" aria-label="Adicionar Pão de queijo ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="mini-coxinhas" data-categoria="salgados" data-preco="16.00">
+            <img src="img/mini-coxinhas.jpg" alt="Travessa com mini coxinhas fritas e um potinho de molho" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Salgado</span>
+              <h3>Mini coxinhas</h3>
+              <p>Porção com 10 mini coxinhas de frango e molho da casa.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 16,00</p>
+                <button type="button" class="btn btn-adicionar" data-id="mini-coxinhas" aria-label="Adicionar Mini coxinhas ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="bolo-cenoura" data-categoria="doces" data-preco="9.50">
+            <img src="img/bolo-cenoura.jpg" alt="Bolo de cenoura com cobertura de chocolate e granulado, cortado mostrando a massa laranja" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Doce</span>
+              <h3>Bolo de cenoura</h3>
+              <p>Fatia generosa com cobertura de chocolate e granulado.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 9,50</p>
+                <button type="button" class="btn btn-adicionar" data-id="bolo-cenoura" aria-label="Adicionar Bolo de cenoura ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="brownie" data-categoria="doces" data-preco="12.00">
+            <span class="selo">Novo</span>
+            <img src="img/brownie.jpg" alt="Brownies de chocolate cortados em quadrados sobre papel manteiga" width="800" height="600">
+            <div class="card-corpo">
+              <span class="categoria">Doce</span>
+              <h3>Brownie com castanha-do-pará</h3>
+              <p>Chocolate 50% cacau com pedaços de castanha-do-pará.</p>
+              <div class="card-rodape">
+                <p class="preco">R$ 12,00</p>
+                <button type="button" class="btn btn-adicionar" data-id="brownie" aria-label="Adicionar Brownie com castanha-do-pará ao pedido">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="sem-resultado" id="sem-resultado" hidden>
+          <p>Nenhum item encontrado para essa busca.</p>
+          <button type="button" class="btn btn-secundario" id="limpar-filtro">Mostrar todos os itens</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ÁREA DE INTERAÇÃO: MONTE SEU PEDIDO ========== -->
+    <section id="pedido" class="secao secao-pedido">
+      <div class="container">
+        <p class="eyebrow">Pedido</p>
+        <h2 class="titulo-secao">Monte o seu pedido.</h2>
+        <p class="texto-intro">
+          Escolha os itens e veja o valor total na hora. Pedidos a partir de
+          <strong>R$ 50,00</strong> ganham <strong>10% de desconto</strong>.
+          Também é possível usar o botão “Adicionar” dos cartões do cardápio.
+        </p>
+
+        <div class="pedido-layout">
+          <form class="painel form-pedido" id="form-pedido" novalidate>
+            <h3>Adicionar item</h3>
+
+            <div class="campo">
+              <label for="produto">Item do cardápio</label>
+              <select id="produto" name="produto">
+                <option value="">Selecione um item</option>
+                <!-- As demais opções são criadas pelo JavaScript a partir dos cartões -->
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="quantidade">Quantidade</label>
+              <input type="number" id="quantidade" name="quantidade" min="1" max="20" step="1" placeholder="De 1 a 20">
+              <span class="dica">Máximo de 20 unidades por item.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primario">Adicionar ao pedido</button>
+
+            <p class="mensagem" id="mensagem-pedido" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="painel resumo-pedido">
+            <h3>Seu pedido</h3>
+            <ul class="lista-pedido" id="lista-pedido">
+              <li class="pedido-vazio">Seu pedido está vazio. Adicione itens do cardápio.</li>
+            </ul>
+
+            <dl class="totais">
+              <dt>Subtotal</dt>
+              <dd id="valor-subtotal">R$ 0,00</dd>
+              <dt>Desconto</dt>
+              <dd id="valor-desconto">R$ 0,00</dd>
+              <dt class="total">Total</dt>
+              <dd class="total" id="valor-total">R$ 0,00</dd>
+            </dl>
+            <p class="aviso-desconto" id="aviso-desconto"></p>
+
+            <button type="button" class="btn btn-secundario" id="limpar-pedido">Limpar pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VISITE (TABELA DE HORÁRIOS) ========== -->
+    <section id="visite" class="secao secao-alternada">
+      <div class="container">
+        <p class="eyebrow">Visite</p>
+        <h2 class="titulo-secao">Venha tomar um café com a gente.</h2>
+
+        <div class="visite-layout">
+          <table class="tabela-horarios">
+            <caption>Horário de funcionamento</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dia</th>
+                <th scope="col">Abertura</th>
+                <th scope="col">Fechamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Segunda a sexta</th><td>7h</td><td>21h</td></tr>
+              <tr><th scope="row">Sábado</th><td>8h</td><td>22h</td></tr>
+              <tr><th scope="row">Domingo</th><td>15h</td><td>21h</td></tr>
+            </tbody>
+          </table>
+
+          <div class="painel endereco">
+            <h3>Onde estamos</h3>
+            <address>
+              Rua dos Ipês, 450 — Centro<br>
+              Sinop - MT, 78550-000
+            </address>
+            <p>A duas quadras da praça central, com estacionamento para bicicletas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer id="contato" class="rodape">
+    <div class="container">
+      <div class="rodape-colunas">
+        <div>
+          <h2>Café Ipê</h2>
+          <p>Cafeteria artesanal em Sinop-MT.</p>
+        </div>
+
+        <div>
+          <h2>Contato</h2>
+          <ul>
+            <li>Telefone: <a href="tel:+5566900000000">(66) 9 0000-0000</a></li>
+            <li>E-mail: <a href="mailto:contato@cafeipe.exemplo">contato@cafeipe.exemplo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Equipe</h2>
+          <ul>
+            <li>Integrante 1</li>
+            <li>Integrante 2</li>
+            <li>Integrante 3</li>
+            <li>Integrante 4</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="creditos-final">
+        Projeto acadêmico fictício — Introdução ao Desenvolvimento Web · UNEMAT · 2026.2.
+        Fotos: <a href="https://unsplash.com">Unsplash</a> (créditos no README).
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
