@@ -2,6 +2,8 @@
 
 Projeto avaliativo da disciplina **FACET-SNP-319 – Introdução ao Desenvolvimento Web (T01 · 2026.2)** – UNEMAT.
 
+**Site no ar:** https://3blocos.github.io/cafe-ipe/
+
 ## Sobre o projeto
 
 - **Nome:** Café Ipê
