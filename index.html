@@ -23,16 +23,64 @@
           <li><a href="#inicio">Início</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#cardapio">Cardápio</a></li>
-          <li><a href="#pedido">Pedido <span class="contador-pedido" id="contador-pedido" aria-label="itens no pedido">0</span></a></li>
+          <li><a href="#vitrine">Vitrine</a></li>
           <li><a href="#visite">Visite</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
 
-      <button type="button" class="btn-tema" id="btn-tema" aria-pressed="false">
-        <span class="icone-tema" id="icone-tema" aria-hidden="true">☀</span>
-        <span id="texto-tema">Tema claro</span>
-      </button>
+      <!-- Ícones do canto superior direito: tema, login e carrinho -->
+      <div class="acoes-topo">
+        <button type="button" class="btn-tema" id="btn-tema" aria-pressed="false">
+          <span class="icone-tema" id="icone-tema" aria-hidden="true">☀</span>
+          <span class="texto-tema" id="texto-tema">Tema claro</span>
+        </button>
+
+        <button type="button" class="btn-icone" id="btn-login" aria-label="Entrar na conta" aria-expanded="false" aria-controls="painel-login">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-3.9 3.6-6 8-6s8 2.1 8 6"/>
+          </svg>
+          <span class="inicial-usuario" id="inicial-usuario" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="btn-icone" id="btn-carrinho" aria-label="Abrir carrinho (vazio)" aria-expanded="false" aria-controls="carrinho">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.5 4h2.3l2.4 10.5h10.6L20 7.5H6"/>
+            <circle cx="9" cy="19" r="1.4"/>
+            <circle cx="17" cy="19" r="1.4"/>
+          </svg>
+          <span class="contador-pedido" id="contador-pedido" hidden>0</span>
+        </button>
+      </div>
+
+      <!-- Painel de login (demonstração): abre ao clicar no ícone de pessoa -->
+      <div class="painel-login" id="painel-login" hidden>
+        <form id="form-login" novalidate>
+          <p class="painel-titulo">Entrar na sua conta</p>
+
+          <div class="campo">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" name="email" autocomplete="email" placeholder="voce@exemplo.com">
+          </div>
+
+          <div class="campo">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" name="senha" autocomplete="off" placeholder="Mínimo de 6 caracteres">
+          </div>
+
+          <button type="submit" class="btn btn-primario btn-bloco">Entrar</button>
+
+          <p class="mensagem" id="mensagem-login" role="status" aria-live="polite"></p>
+          <p class="dica">Login de demonstração: não existe cadastro real e nenhum dado é enviado.</p>
+        </form>
+
+        <div id="area-logado" hidden>
+          <p class="painel-titulo">Olá, <span id="nome-usuario"></span>!</p>
+          <p class="dica">Você entrou no modo de demonstração.</p>
+          <button type="button" class="btn btn-secundario btn-bloco" id="btn-sair">Sair</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -40,22 +88,31 @@
 
     <!-- ========== APRESENTAÇÃO DO TEMA ========== -->
     <section id="inicio" class="hero">
-      <div class="container hero-texto">
-        <p class="eyebrow">Cafeteria artesanal · Sinop-MT</p>
-        <h1>Café de verdade.<br><span class="gradiente">Feito na hora.</span></h1>
-        <p class="hero-sub">
-          Cafés especiais, sucos naturais e quitutes caseiros num cantinho tranquilo
-          para conversar, estudar ou trabalhar. Conheça o cardápio e monte o seu pedido por aqui.
-        </p>
+      <img class="hero-fundo" src="img/hero.jpg" alt="Mesa de cafeteria com xícaras de café com leite decoradas com desenhos na espuma e vasos de plantas" width="1600" height="1000">
+
+      <div class="container hero-conteudo">
+        <h1 aria-label="Café de verdade. Feito na hora.">
+          Café de verdade.<br>
+          <span class="gradiente frase-rotativa" id="frase-rotativa" aria-hidden="true">Feito na hora.</span>
+        </h1>
         <div class="botoes-hero">
           <a href="#cardapio" class="btn btn-primario">Ver cardápio</a>
-          <a href="#pedido" class="link-seta">Montar pedido</a>
+          <a href="#vitrine" class="link-seta">Ver os combos</a>
         </div>
       </div>
-      <div class="container">
-        <img class="hero-imagem" src="img/hero.jpg" alt="Mesa de cafeteria com xícaras de café com leite decoradas com desenhos na espuma e vasos de plantas" width="1600" height="1000">
-      </div>
+
+      <a href="#apresentacao" class="rolar" aria-label="Rolar para baixo"></a>
     </section>
+
+    <div class="intro" id="apresentacao">
+      <div class="container">
+        <p class="intro-texto">
+          <span class="realce">Cafés especiais</span>, <span class="realce">sucos naturais</span> e
+          <span class="realce">quitutes caseiros</span> num cantinho tranquilo para conversar,
+          estudar ou trabalhar. Conheça o cardápio e monte o seu pedido por aqui.
+        </p>
+      </div>
+    </div>
 
     <!-- ========== SOBRE ========== -->
     <section id="sobre" class="secao">
@@ -78,14 +135,35 @@
 
         <ul class="diferenciais">
           <li>
+            <span class="icone-diferencial" aria-hidden="true">
+              <svg class="icone" viewBox="0 0 24 24">
+                <g transform="rotate(35 12 12)">
+                  <ellipse cx="12" cy="12" rx="6.5" ry="9"/>
+                  <path d="M12 3c-2.5 3 2.5 6 0 9s2.5 6 0 9"/>
+                </g>
+              </svg>
+            </span>
             <h3>Grãos selecionados</h3>
             <p>Café 100% arábica de pequenos produtores, torrado toda semana.</p>
           </li>
           <li>
+            <span class="icone-diferencial" aria-hidden="true">
+              <svg class="icone" viewBox="0 0 24 24">
+                <path d="M7 14a3.5 3.5 0 0 1 .5-7 4.5 4.5 0 0 1 9 0 3.5 3.5 0 0 1 .5 7V20H7z"/>
+                <path d="M7 17h10"/>
+              </svg>
+            </span>
             <h3>Feito na hora</h3>
             <p>Salgados e doces preparados todos os dias na nossa cozinha.</p>
           </li>
           <li>
+            <span class="icone-diferencial" aria-hidden="true">
+              <svg class="icone" viewBox="0 0 24 24">
+                <path d="M4.5 10.5a11 11 0 0 1 15 0"/>
+                <path d="M7.5 14a7 7 0 0 1 9 0"/>
+                <circle cx="12" cy="18" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
             <h3>Espaço para estudar</h3>
             <p>Wi-Fi gratuito, tomadas em todas as mesas e ambiente climatizado.</p>
           </li>
@@ -126,7 +204,7 @@
               <p>Café 100% arábica, torra média, extraído na hora. 50 ml.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 6,50</p>
-                <button type="button" class="btn btn-adicionar" data-id="espresso" aria-label="Adicionar Espresso ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="espresso" aria-label="Adicionar Espresso ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -140,7 +218,7 @@
               <p>Espresso, leite vaporizado, chocolate e um toque de canela. 200 ml.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 11,00</p>
-                <button type="button" class="btn btn-adicionar" data-id="cappuccino" aria-label="Adicionar Cappuccino cremoso ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="cappuccino" aria-label="Adicionar Cappuccino cremoso ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -154,7 +232,7 @@
               <p>Espresso gelado, leite, gelo e calda de doce de leite caseiro. 300 ml.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 14,00</p>
-                <button type="button" class="btn btn-adicionar" data-id="cafe-gelado" aria-label="Adicionar Café gelado com doce de leite ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="cafe-gelado" aria-label="Adicionar Café gelado com doce de leite ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -167,7 +245,7 @@
               <p>Laranjas espremidas na hora, sem açúcar e sem conservantes. 400 ml.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 10,00</p>
-                <button type="button" class="btn btn-adicionar" data-id="suco-laranja" aria-label="Adicionar Suco de laranja natural ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="suco-laranja" aria-label="Adicionar Suco de laranja natural ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -181,7 +259,7 @@
               <p>Porção com 6 unidades, assadas na hora com queijo meia cura.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 9,00</p>
-                <button type="button" class="btn btn-adicionar" data-id="pao-de-queijo" aria-label="Adicionar Pão de queijo ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="pao-de-queijo" aria-label="Adicionar Pão de queijo ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -194,7 +272,7 @@
               <p>Porção com 10 mini coxinhas de frango e molho da casa.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 16,00</p>
-                <button type="button" class="btn btn-adicionar" data-id="mini-coxinhas" aria-label="Adicionar Mini coxinhas ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="mini-coxinhas" aria-label="Adicionar Mini coxinhas ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -207,7 +285,7 @@
               <p>Fatia generosa com cobertura de chocolate e granulado.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 9,50</p>
-                <button type="button" class="btn btn-adicionar" data-id="bolo-cenoura" aria-label="Adicionar Bolo de cenoura ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="bolo-cenoura" aria-label="Adicionar Bolo de cenoura ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -221,7 +299,7 @@
               <p>Chocolate 50% cacau com pedaços de castanha-do-pará.</p>
               <div class="card-rodape">
                 <p class="preco">R$ 12,00</p>
-                <button type="button" class="btn btn-adicionar" data-id="brownie" aria-label="Adicionar Brownie com castanha-do-pará ao pedido">Adicionar</button>
+                <button type="button" class="btn btn-adicionar" data-id="brownie" aria-label="Adicionar Brownie com castanha-do-pará ao carrinho">Adicionar</button>
               </div>
             </div>
           </article>
@@ -235,92 +313,131 @@
       </div>
     </section>
 
-    <!-- ========== ÁREA DE INTERAÇÃO: MONTE SEU PEDIDO ========== -->
-    <section id="pedido" class="secao secao-pedido">
+    <!-- ========== VITRINE DE COMBOS ========== -->
+    <section id="vitrine" class="secao secao-vitrine">
       <div class="container">
-        <p class="eyebrow">Pedido</p>
-        <h2 class="titulo-secao">Monte o seu pedido.</h2>
+        <p class="eyebrow">Vitrine</p>
+        <h2 class="titulo-secao">Combinações que dão certo.</h2>
         <p class="texto-intro">
-          Escolha os itens e veja o valor total na hora. Pedidos a partir de
+          Sugestões da casa para pedir com um clique. Pedidos a partir de
           <strong>R$ 50,00</strong> ganham <strong>10% de desconto</strong>.
-          Também é possível usar o botão “Adicionar” dos cartões do cardápio.
         </p>
 
-        <div class="pedido-layout">
-          <form class="painel form-pedido" id="form-pedido" novalidate>
-            <h3>Adicionar item</h3>
+        <!-- data-itens: "id do produto:quantidade", separados por vírgula.
+             O JavaScript lê essa lista para calcular o preço e encher o carrinho. -->
+        <div class="vitrine">
 
-            <div class="campo">
-              <label for="produto">Item do cardápio</label>
-              <select id="produto" name="produto">
-                <option value="">Selecione um item</option>
-                <!-- As demais opções são criadas pelo JavaScript a partir dos cartões -->
-              </select>
+          <article class="combo combo-alto" data-itens="cappuccino:1,pao-de-queijo:1">
+            <img class="combo-foto" src="img/pao-de-queijo.jpg" alt="Pães de queijo servidos ao lado de uma xícara de café" width="800" height="600">
+            <div class="combo-conteudo">
+              <p class="combo-rotulo">Para começar o dia</p>
+              <h3>Manhã completa</h3>
+              <p class="combo-itens">Cappuccino cremoso + Pão de queijo</p>
+              <div class="combo-rodape">
+                <p class="combo-preco">R$ 20,00</p>
+                <button type="button" class="btn btn-combo" aria-label="Adicionar o combo Manhã completa ao carrinho">Adicionar</button>
+              </div>
             </div>
+          </article>
 
-            <div class="campo">
-              <label for="quantidade">Quantidade</label>
-              <input type="number" id="quantidade" name="quantidade" min="1" max="20" step="1" placeholder="De 1 a 20">
-              <span class="dica">Máximo de 20 unidades por item.</span>
+          <article class="combo" data-itens="espresso:1,brownie:1">
+            <img class="combo-foto" src="img/brownie.jpg" alt="Brownies de chocolate cortados em quadrados" width="800" height="600">
+            <div class="combo-conteudo">
+              <p class="combo-rotulo">Depois do almoço</p>
+              <h3>Pausa doce</h3>
+              <p class="combo-itens">Espresso + Brownie com castanha-do-pará</p>
+              <div class="combo-rodape">
+                <p class="combo-preco">R$ 18,50</p>
+                <button type="button" class="btn btn-combo" aria-label="Adicionar o combo Pausa doce ao carrinho">Adicionar</button>
+              </div>
             </div>
+          </article>
 
-            <button type="submit" class="btn btn-primario">Adicionar ao pedido</button>
+          <article class="combo" data-itens="cafe-gelado:1,bolo-cenoura:1">
+            <img class="combo-foto" src="img/bolo-cenoura.jpg" alt="Bolo de cenoura com cobertura de chocolate" width="800" height="600">
+            <div class="combo-conteudo">
+              <p class="combo-rotulo">Para o calor</p>
+              <h3>Tarde fresca</h3>
+              <p class="combo-itens">Café gelado com doce de leite + Bolo de cenoura</p>
+              <div class="combo-rodape">
+                <p class="combo-preco">R$ 23,50</p>
+                <button type="button" class="btn btn-combo" aria-label="Adicionar o combo Tarde fresca ao carrinho">Adicionar</button>
+              </div>
+            </div>
+          </article>
 
-            <p class="mensagem" id="mensagem-pedido" role="status" aria-live="polite"></p>
-          </form>
+          <article class="combo combo-largo" data-itens="mini-coxinhas:1,suco-laranja:2">
+            <img class="combo-foto" src="img/mini-coxinhas.jpg" alt="Travessa com mini coxinhas fritas e um potinho de molho" width="800" height="600">
+            <div class="combo-conteudo">
+              <p class="combo-rotulo">Para dividir</p>
+              <h3>Lanche a dois</h3>
+              <p class="combo-itens">Mini coxinhas + 2 Sucos de laranja natural</p>
+              <div class="combo-rodape">
+                <p class="combo-preco">R$ 36,00</p>
+                <button type="button" class="btn btn-combo" aria-label="Adicionar o combo Lanche a dois ao carrinho">Adicionar</button>
+              </div>
+            </div>
+          </article>
 
-          <div class="painel resumo-pedido">
-            <h3>Seu pedido</h3>
-            <ul class="lista-pedido" id="lista-pedido">
-              <li class="pedido-vazio">Seu pedido está vazio. Adicione itens do cardápio.</li>
-            </ul>
-
-            <dl class="totais">
-              <dt>Subtotal</dt>
-              <dd id="valor-subtotal">R$ 0,00</dd>
-              <dt>Desconto</dt>
-              <dd id="valor-desconto">R$ 0,00</dd>
-              <dt class="total">Total</dt>
-              <dd class="total" id="valor-total">R$ 0,00</dd>
-            </dl>
-            <p class="aviso-desconto" id="aviso-desconto"></p>
-
-            <button type="button" class="btn btn-secundario" id="limpar-pedido">Limpar pedido</button>
-          </div>
         </div>
+
+        <ol class="passos">
+          <li><strong>Escolha</strong> um combo da vitrine ou os itens do cardápio.</li>
+          <li><strong>Confira o carrinho</strong>, que abre na lateral, e ajuste as quantidades.</li>
+          <li><strong>Finalize pelo WhatsApp</strong> e retire no balcão.</li>
+        </ol>
       </div>
     </section>
 
-    <!-- ========== VISITE (TABELA DE HORÁRIOS) ========== -->
+    <!-- ========== VISITE (TABELA DE HORÁRIOS E MAPA) ========== -->
     <section id="visite" class="secao secao-alternada">
       <div class="container">
         <p class="eyebrow">Visite</p>
         <h2 class="titulo-secao">Venha tomar um café com a gente.</h2>
 
         <div class="visite-layout">
-          <table class="tabela-horarios">
-            <caption>Horário de funcionamento</caption>
-            <thead>
-              <tr>
-                <th scope="col">Dia</th>
-                <th scope="col">Abertura</th>
-                <th scope="col">Fechamento</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Segunda a sexta</th><td>7h</td><td>21h</td></tr>
-              <tr><th scope="row">Sábado</th><td>8h</td><td>22h</td></tr>
-              <tr><th scope="row">Domingo</th><td>15h</td><td>21h</td></tr>
-            </tbody>
-          </table>
+          <div class="visite-info">
+            <!-- Aviso "Aberto agora" / "Fechado": o JavaScript preenche de acordo com o horário -->
+            <p class="status-loja" id="status-loja" hidden>
+              <strong id="status-titulo"></strong>
+              <span id="status-detalhe"></span>
+            </p>
 
-          <div class="painel endereco">
-            <h3>Onde estamos</h3>
-            <address>
-              Rua dos Ipês, 450 — Centro<br>
-              Sinop - MT, 78550-000
-            </address>
-            <p>A duas quadras da praça central, com estacionamento para bicicletas.</p>
+            <!-- data-dias: dias da semana de cada linha (0 = domingo ... 6 = sábado) -->
+            <table class="tabela-horarios">
+              <caption>Horário de funcionamento</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dia</th>
+                  <th scope="col">Abertura</th>
+                  <th scope="col">Fechamento</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-dias="1,2,3,4,5" data-abre="7" data-fecha="21"><th scope="row">Segunda a sexta</th><td>7h</td><td>21h</td></tr>
+                <tr data-dias="6" data-abre="8" data-fecha="22"><th scope="row">Sábado</th><td>8h</td><td>22h</td></tr>
+                <tr data-dias="0" data-abre="15" data-fecha="21"><th scope="row">Domingo</th><td>15h</td><td>21h</td></tr>
+              </tbody>
+            </table>
+
+            <div class="painel endereco">
+              <h3>Onde estamos</h3>
+              <address>
+                Rua dos Ipês, 450 — Centro<br>
+                Sinop - MT, 78550-000
+              </address>
+              <p>A duas quadras da praça central, com estacionamento para bicicletas.</p>
+              <a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query=Centro%2C%20Sinop%20-%20MT" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            </div>
+          </div>
+
+          <div class="mapa">
+            <iframe
+              title="Mapa do centro de Sinop-MT, onde fica o Café Ipê"
+              src="https://www.google.com/maps?q=Centro%2C%20Sinop%20-%20MT&amp;z=15&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
           </div>
         </div>
       </div>
@@ -331,17 +448,33 @@
   <!-- ========== RODAPÉ ========== -->
   <footer id="contato" class="rodape">
     <div class="container">
-      <div class="rodape-colunas">
-        <div>
-          <h2>Café Ipê</h2>
-          <p>Cafeteria artesanal em Sinop-MT.</p>
+      <div class="rodape-grade">
+        <div class="rodape-marca">
+          <a href="#inicio" class="marca">
+            <img src="img/logo.svg" alt="" width="32" height="32">
+            Café Ipê
+          </a>
+          <p>Cafeteria artesanal em Sinop-MT. Café de verdade, feito na hora.</p>
+          <a class="btn btn-whats" href="https://wa.me/5566900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Caf%C3%A9%20Ip%C3%AA." target="_blank" rel="noopener">Chamar no WhatsApp</a>
         </div>
+
+        <nav aria-label="Links do rodapé">
+          <h2>Navegue</h2>
+          <ul>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#vitrine">Vitrine de combos</a></li>
+            <li><a href="#visite">Horários e mapa</a></li>
+          </ul>
+        </nav>
 
         <div>
           <h2>Contato</h2>
           <ul>
-            <li>Telefone: <a href="tel:+5566900000000">(66) 9 0000-0000</a></li>
-            <li>E-mail: <a href="mailto:contato@cafeipe.exemplo">contato@cafeipe.exemplo</a></li>
+            <li>Rua dos Ipês, 450 — Centro, Sinop - MT</li>
+            <li><a href="tel:+5566900000000">(66) 9 0000-0000</a></li>
+            <li><a href="mailto:contato@cafeipe.exemplo">contato@cafeipe.exemplo</a></li>
+            <li>Seg. a sex. 7h–21h · Sáb. 8h–22h · Dom. 15h–21h</li>
           </ul>
         </div>
 
@@ -356,12 +489,76 @@
         </div>
       </div>
 
-      <p class="creditos-final">
-        Projeto acadêmico fictício — Introdução ao Desenvolvimento Web · UNEMAT · 2026.2.
-        Fotos: <a href="https://unsplash.com">Unsplash</a> (créditos no README).
-      </p>
+      <div class="rodape-base">
+        <p>
+          © 2026 Café Ipê · Projeto acadêmico fictício — Introdução ao Desenvolvimento Web · UNEMAT · 2026.2.
+          Fotos: <a href="https://unsplash.com">Unsplash</a> (créditos no README).
+        </p>
+        <a href="#inicio" class="voltar-topo">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
+
+  <!-- ========== CARRINHO LATERAL ========== -->
+  <div class="fundo-carrinho" id="fundo-carrinho"></div>
+
+  <aside class="carrinho" id="carrinho" aria-label="Carrinho de compras">
+    <div class="carrinho-topo">
+      <h2>Seu carrinho</h2>
+      <button type="button" class="btn-icone" id="fechar-carrinho" aria-label="Fechar carrinho">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Os itens são criados pelo JavaScript a partir do modelo abaixo -->
+    <ul class="lista-pedido" id="lista-pedido">
+      <li class="pedido-vazio">Seu carrinho está vazio. Adicione itens do cardápio.</li>
+    </ul>
+
+    <div class="carrinho-base">
+      <dl class="totais">
+        <dt>Subtotal</dt>
+        <dd id="valor-subtotal">R$ 0,00</dd>
+        <dt>Desconto</dt>
+        <dd id="valor-desconto">R$ 0,00</dd>
+        <dt class="total">Total</dt>
+        <dd class="total" id="valor-total">R$ 0,00</dd>
+      </dl>
+      <p class="aviso-desconto" id="aviso-desconto"></p>
+      <p class="mensagem" id="mensagem-carrinho" role="status" aria-live="polite"></p>
+
+      <button type="button" class="btn btn-whats btn-bloco" id="finalizar-pedido">Finalizar pelo WhatsApp</button>
+      <button type="button" class="btn btn-secundario btn-bloco" id="limpar-pedido">Limpar carrinho</button>
+    </div>
+  </aside>
+
+  <!-- Modelo de um item do carrinho (o JavaScript copia e preenche) -->
+  <template id="modelo-item">
+    <li class="item-carrinho">
+      <img alt="" width="56" height="56">
+      <div>
+        <p class="item-nome"></p>
+        <p class="item-preco"></p>
+        <div class="item-controles">
+          <button type="button" class="btn-qtd btn-menos">−</button>
+          <span class="item-qtd"></span>
+          <button type="button" class="btn-qtd btn-mais">+</button>
+          <button type="button" class="btn-remover">Remover</button>
+        </div>
+      </div>
+      <p class="item-total"></p>
+    </li>
+  </template>
+
+  <!-- ========== BOTÃO FLUTUANTE DO WHATSAPP ========== -->
+  <a class="whats-flutuante" href="https://wa.me/5566900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Caf%C3%A9%20Ip%C3%AA." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <path fill="#ffffff" d="M16 4a12 12 0 0 0-10.3 18.2L4 28l6-1.6A12 12 0 1 0 16 4z"/>
+      <path fill="none" stroke="#128c7e" stroke-width="3.2" stroke-linecap="round" d="M12.3 11c-.4 5.3 3.4 9.3 8.7 9"/>
+    </svg>
+  </a>
 
   <script src="js/main.js"></script>
 </body>

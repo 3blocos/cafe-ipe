@@ -6,15 +6,17 @@
    1. Variáveis (tema claro e tema escuro) e reset
    2. Elementos base
    3. Utilitários e botões
-   4. Cabeçalho e navegação (flexbox + position: sticky)
-   5. Seção inicial (hero)
+   4. Cabeçalho, navegação e ícones do topo
+   5. Abertura (hero) e texto de apresentação
    6. Sobre (grid + flexbox)
    7. Cardápio: filtros (flexbox) e grade (grid)
-   8. Pedido (formulário)
-   9. Visite (tabela)
-   10. Rodapé
-   11. Responsividade (media queries)
-   12. Impressão (@media print)
+   8. Vitrine de combos (grid em mosaico) e passo a passo
+   9. Visite (tabela e mapa)
+   10. Rodapé (grid)
+   11. Carrinho lateral
+   12. Login e botão flutuante do WhatsApp
+   13. Responsividade (media queries)
+   14. Impressão (@media print)
    ========================================================== */
 
 
@@ -29,7 +31,10 @@
   --destaque: #a2580c;          /* caramelo/café */
   --destaque-hover: #87470a;
   --texto-no-destaque: #ffffff;
-  --ipe: #f5b800;               /* amarelo do ipê */
+  --ipe: #f5b800;               /* amarelo do ipê (fundos e detalhes) */
+  --amarelo-texto: #a86a00;     /* amarelo mais escuro, legível sobre fundo claro */
+  --whats: #128c7e;             /* verde do WhatsApp */
+  --whats-hover: #075e54;
   --sucesso: #1f7a3a;
   --sucesso-fundo: #e8f5ec;
   --erro: #c4271c;
@@ -40,6 +45,7 @@
   --raio: 14px;
   --raio-grande: 24px;
   --fonte: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-serifada: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
 
@@ -54,6 +60,7 @@
   --destaque: #f0a54a;
   --destaque-hover: #ffbe6e;
   --texto-no-destaque: #1d1d1f;
+  --amarelo-texto: #f5b800;
   --sucesso: #5fd38a;
   --sucesso-fundo: #12301c;
   --erro: #ff7b70;
@@ -155,26 +162,14 @@ section[id] {
   background-color: var(--fundo-alt);
 }
 
-/* Pequeno rótulo acima dos títulos */
+/* Rótulo acima dos títulos, em fonte serifada e itálica */
 .eyebrow {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.35rem;
   color: var(--destaque);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* Pseudoelemento: bolinha amarela (flor de ipê) antes do rótulo */
-.eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 0.5rem;
-  border-radius: 50%;
-  background-color: var(--ipe);
-  vertical-align: middle;
+  font-family: var(--fonte-serifada);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.2;
 }
 
 .texto-intro {
@@ -228,6 +223,25 @@ section[id] {
   background-color: var(--fundo-alt);
 }
 
+.btn-whats {
+  background-color: var(--whats);
+  color: #ffffff;
+}
+
+.btn-whats:hover {
+  background-color: var(--whats-hover);
+}
+
+/* Botão que ocupa a largura toda do painel */
+.btn-bloco {
+  display: block;
+  width: 100%;
+}
+
+.btn-bloco:hover {
+  transform: none;
+}
+
 /* Link com seta no estilo "Saiba mais ›" */
 .link-seta {
   font-size: 1.05rem;
@@ -244,8 +258,122 @@ section[id] {
   transform: translateX(4px);
 }
 
+/* Ícones desenhados em SVG: só o contorno, na cor do texto */
+.icone {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-/* ---------- 4. Cabeçalho e navegação ---------- */
+/* Botão redondo que só tem um ícone */
+.btn-icone {
+  position: relative; /* referência para o contador do carrinho */
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background-color: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-icone:hover {
+  background-color: var(--fundo-alt);
+  transform: scale(1.06);
+}
+
+/* Mensagens de erro e de sucesso (formulário, login e carrinho) */
+.mensagem {
+  margin: 1.1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Esconde a caixa de mensagem enquanto ela estiver vazia */
+.mensagem:empty {
+  display: none;
+}
+
+.mensagem.erro {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+
+.mensagem.sucesso {
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+label {
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* Seletores de atributo para os campos */
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background-color: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="search"] {
+  border-radius: 999px;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--texto-suave);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--destaque);
+  outline-offset: 1px;
+}
+
+/* Campo com erro (classe adicionada pelo JavaScript) */
+input.campo-invalido,
+select.campo-invalido {
+  border-color: var(--erro);
+  background-color: var(--erro-fundo);
+}
+
+
+/* ---------- 4. Cabeçalho, navegação e ícones do topo ---------- */
 .topo {
   position: sticky; /* o menu acompanha a rolagem da página */
   top: 0;
@@ -257,6 +385,7 @@ section[id] {
 }
 
 .topo-conteudo {
+  position: relative; /* referência para o painel de login */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -322,24 +451,20 @@ section[id] {
   width: 100%;
 }
 
-.contador-pedido {
-  display: inline-block;
-  min-width: 1.5em;
-  margin-left: 0.15rem;
-  padding: 0 0.35em;
-  border-radius: 999px;
-  background-color: var(--ipe);
-  color: #1d1d1f;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-align: center;
+.acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .btn-tema {
+  position: relative;
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
+  height: 38px;
+  padding: 0 0.85rem;
   border: 1px solid var(--borda);
   border-radius: 999px;
   background-color: var(--superficie);
@@ -360,54 +485,130 @@ section[id] {
   line-height: 1;
 }
 
-
-/* ---------- 5. Seção inicial (hero) ---------- */
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 6rem 0 4rem;
+/* Bolinha com a quantidade de itens, presa ao ícone do carrinho */
+.contador-pedido {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--ipe);
+  color: #1d1d1f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 20px;
   text-align: center;
 }
 
-/* Pseudoelemento: brilho amarelo suave atrás do título */
+.contador-pedido[hidden] {
+  display: none;
+}
+
+/* Depois do login, o ícone de pessoa dá lugar à inicial do nome */
+.inicial-usuario {
+  display: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.btn-icone.logado {
+  border-color: var(--destaque);
+  background-color: var(--destaque);
+  color: var(--texto-no-destaque);
+}
+
+.btn-icone.logado .icone {
+  display: none;
+}
+
+.btn-icone.logado .inicial-usuario {
+  display: block;
+}
+
+
+/* ---------- 5. Abertura (hero) e texto de apresentação ---------- */
+.hero {
+  /* Posição da luz (--x, --y) e deslocamento da foto (--mx, --my):
+     o JavaScript atualiza esses valores quando o mouse se move */
+  --x: 50%;
+  --y: 42%;
+  --mx: 0;
+  --my: 0;
+
+  position: relative; /* referência para a foto de fundo e para a luz */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 57px);
+  overflow: hidden;
+  padding: 5rem 0 7rem;
+  background-color: #0d0806;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* Foto de fundo: ocupa a seção inteira e fica atrás do texto */
+.hero-fundo {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  max-width: none;
+  object-fit: cover;
+  filter: saturate(0.85);
+  transform: translate(calc(var(--mx) * -28px), calc(var(--my) * -28px));
+  transition: transform 0.5s ease-out;
+}
+
+/* Pseudoelemento: véu escuro que deixa a foto esmaecida.
+   Ao redor do mouse o véu fica mais claro, como uma luz sobre a mesa. */
 .hero::before {
   content: "";
   position: absolute;
-  top: -180px;
-  left: 50%;
-  width: 720px;
-  height: 480px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(245, 184, 0, 0.28), rgba(245, 184, 0, 0));
-  transform: translateX(-50%);
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle 380px at var(--x) var(--y), rgba(13, 8, 6, 0.4) 0%, rgba(13, 8, 6, 0.74) 100%);
   pointer-events: none;
 }
 
-.hero .container {
-  position: relative; /* fica acima do brilho decorativo */
+.hero-conteudo {
+  position: relative; /* fica acima da foto e do véu */
+  z-index: 2;
 }
 
 .hero h1 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2.5rem, 10vw, 6.5rem);
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 1.02;
+  line-height: 1.04;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.45));
+  animation: surgir 0.9s ease-out both;
 }
 
 /* Texto com gradiente, do caramelo ao amarelo-ipê */
 .gradiente {
-  background: linear-gradient(90deg, var(--destaque) 0%, var(--ipe) 100%);
+  background: linear-gradient(90deg, #f0a54a 0%, #f5b800 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.hero-sub {
-  max-width: 40ch;
-  margin: 0 auto 2rem;
-  color: var(--texto-suave);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+/* Frase que o JavaScript troca de tempos em tempos */
+.frase-rotativa {
+  display: inline-block;
+  padding-bottom: 0.08em; /* evita cortar letras como "ç" e "j" */
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.frase-rotativa.saindo {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
 .botoes-hero {
@@ -416,15 +617,119 @@ section[id] {
   justify-content: center;
   align-items: center;
   gap: 1.5rem;
-  margin-bottom: 3.5rem;
+  margin-top: 2.5rem;
+  animation: surgir 0.9s 0.15s ease-out both;
 }
 
-.hero-imagem {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: var(--raio-grande);
-  box-shadow: var(--sombra-forte);
+.hero .btn-primario {
+  background-color: #f0a54a;
+  color: #1d1d1f;
+}
+
+.hero .btn-primario:hover {
+  background-color: #ffbe6e;
+}
+
+.hero .link-seta {
+  color: #ffffff;
+}
+
+/* Botão redondo com seta para rolar a página */
+.rolar {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  animation: quicar 2s ease-in-out infinite;
+}
+
+.rolar:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Pseudoelemento: a seta é feita com duas bordas giradas */
+.rolar::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes quicar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Texto de apresentação, logo abaixo da foto */
+.intro {
+  padding: 6rem 0 0;
+  text-align: center;
+}
+
+.intro-texto {
+  max-width: 34ch;
+  margin: 0 auto;
+  color: var(--texto-suave);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+/* Palavras destacadas em amarelo */
+.realce {
+  color: var(--amarelo-texto);
+}
+
+/* Quem prefere menos movimento não vê as animações */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero h1,
+  .botoes-hero,
+  .rolar,
+  .painel-login,
+  .status-loja.aberto::before {
+    animation: none;
+  }
+
+  .hero-fundo,
+  .frase-rotativa,
+  .carrinho,
+  .fundo-carrinho {
+    transition: none;
+  }
 }
 
 
@@ -458,20 +763,28 @@ section[id] {
   padding: 2rem;
   border-radius: var(--raio-grande);
   background-color: var(--fundo-alt);
+  transition: transform 0.3s;
 }
 
-/* Pseudoelemento: ícone de check antes do título de cada diferencial */
-.diferenciais h3::before {
-  content: "✓";
+.diferenciais > li:hover {
+  transform: translateY(-4px);
+}
+
+/* Quadrado amarelo com o ícone de cada diferencial */
+.icone-diferencial {
   display: grid;
   place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  margin-bottom: 1rem;
-  border-radius: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 16px;
   background-color: var(--ipe);
   color: #1d1d1f;
-  font-size: 1rem;
+}
+
+.icone-diferencial .icone {
+  width: 26px;
+  height: 26px;
 }
 
 .diferenciais p {
@@ -496,43 +809,6 @@ section[id] {
   gap: 0.35rem;
   flex: 1 1 260px;
   max-width: 340px;
-}
-
-label {
-  color: var(--texto);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* Seletores de atributo para os campos */
-input[type="search"],
-input[type="number"],
-select {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  background-color: var(--superficie);
-  color: var(--texto);
-  font: inherit;
-  font-size: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-input[type="search"] {
-  border-radius: 999px;
-}
-
-input[type="search"]:hover,
-input[type="number"]:hover,
-select:hover {
-  border-color: var(--texto-suave);
-}
-
-input:focus,
-select:focus {
-  border-color: var(--destaque);
-  outline-offset: 1px;
 }
 
 /* Botões de categoria no estilo "controle segmentado" */
@@ -683,11 +959,6 @@ select:focus {
   background-color: var(--destaque-hover);
 }
 
-.btn-adicionar.confirmado {
-  background-color: var(--sucesso);
-  color: var(--texto-no-destaque);
-}
-
 .sem-resultado {
   margin-top: 1rem;
   padding: 3rem 2rem;
@@ -697,138 +968,169 @@ select:focus {
 }
 
 
-/* ---------- 8. Pedido ---------- */
-.pedido-layout {
+/* ---------- 8. Vitrine de combos ---------- */
+
+/* Grid em mosaico: o primeiro cartão ocupa duas linhas
+   e o último ocupa duas colunas */
+.vitrine {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  gap: 1.5rem;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-auto-rows: 280px;
+  gap: 1.25rem;
   margin-top: 2.5rem;
 }
 
-.campo {
+.combo {
+  position: relative; /* referência para a foto e para o degradê */
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1.1rem;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 1.5rem;
+  border-radius: var(--raio-grande);
+  background-color: #0d0806;
+  color: #ffffff;
+  box-shadow: var(--sombra);
 }
 
-.dica {
-  color: var(--texto-suave);
-  font-size: 0.85rem;
+.combo-alto {
+  grid-row: span 2;
 }
 
-/* Campo com erro (classe adicionada pelo JavaScript) */
-input.campo-invalido,
-select.campo-invalido {
-  border-color: var(--erro);
-  background-color: var(--erro-fundo);
+.combo-largo {
+  grid-column: span 2;
 }
 
-.mensagem {
-  margin: 1.1rem 0 0;
-  padding: 0.8rem 1rem;
-  border-radius: var(--raio);
+/* A foto preenche o cartão inteiro, atrás do texto */
+.combo-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.combo:hover .combo-foto {
+  transform: scale(1.06);
+}
+
+/* Pseudoelemento: degradê escuro para o texto ficar legível sobre a foto */
+.combo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(13, 8, 6, 0.92) 0%, rgba(13, 8, 6, 0.45) 55%, rgba(13, 8, 6, 0.05) 100%);
+}
+
+.combo-conteudo {
+  position: relative; /* fica acima da foto e do degradê */
+  z-index: 2;
+}
+
+.combo-rotulo {
+  margin: 0;
+  color: #f5b800;
+  font-family: var(--fonte-serifada);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.combo h3 {
+  margin: 0.1rem 0 0.25rem;
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.combo-alto h3 {
+  font-size: 2.1rem;
+}
+
+.combo-itens {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
   font-size: 0.95rem;
-  font-weight: 500;
 }
 
-/* Esconde a caixa de mensagem enquanto ela estiver vazia */
-.mensagem:empty {
-  display: none;
-}
-
-.mensagem.erro {
-  background-color: var(--erro-fundo);
-  color: var(--erro);
-}
-
-.mensagem.sucesso {
-  background-color: var(--sucesso-fundo);
-  color: var(--sucesso);
-}
-
-.lista-pedido {
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.lista-pedido li {
+.combo-rodape {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--borda);
+  margin-top: 1rem;
 }
 
-.lista-pedido small {
-  color: var(--texto-suave);
-}
-
-.pedido-vazio {
-  color: var(--texto-suave);
-}
-
-.btn-remover {
-  flex-shrink: 0;
-  padding: 0.3rem 0.75rem;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--fundo-alt);
-  color: var(--erro);
-  font: inherit;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-.btn-remover:hover {
-  background-color: var(--erro);
-  color: var(--superficie);
-}
-
-.totais {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.3rem 0;
-  margin: 0 0 0.5rem;
-}
-
-.totais dt {
-  color: var(--texto-suave);
-}
-
-.totais dd {
+.combo-preco {
   margin: 0;
-  padding-left: 1rem;
-  text-align: right;
-}
-
-.totais .total {
-  margin-top: 0.4rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--borda);
-  color: var(--texto);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
-.aviso-desconto {
-  min-height: 1.6em;
-  color: var(--sucesso);
+.btn-combo {
+  padding: 0.5rem 1.15rem;
+  background-color: #ffffff;
+  color: #1d1d1f;
   font-size: 0.9rem;
-  font-weight: 500;
+}
+
+.btn-combo:hover {
+  background-color: #f5b800;
+}
+
+/* Passo a passo em três colunas; os números vêm de um contador do CSS */
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.passos li {
+  position: relative;
+  padding-left: 3rem;
+  color: var(--texto-suave);
+}
+
+.passos strong {
+  color: var(--texto);
+}
+
+/* Pseudoelemento: círculo amarelo com o número do passo */
+.passos li::before {
+  content: counter(passo);
+  counter-increment: passo;
+  position: absolute;
+  top: -0.15rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--ipe);
+  color: #1d1d1f;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 
 /* ---------- 9. Visite ---------- */
 .visite-layout {
   display: grid;
-  grid-template-columns: 3fr 2fr;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   margin-top: 2.5rem;
+}
+
+.visite-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .tabela-horarios {
@@ -840,9 +1142,12 @@ select.campo-invalido {
   box-shadow: var(--sombra);
 }
 
+/* A legenda fica dentro do cartão da tabela, como um título */
 .tabela-horarios caption {
-  margin-bottom: 0.75rem;
+  padding: 1.25rem 1.25rem 0.5rem;
+  font-size: 1.2rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   text-align: left;
 }
 
@@ -870,6 +1175,72 @@ select.campo-invalido {
   background-color: var(--fundo-alt);
 }
 
+/* Linha do dia de hoje (classe colocada pelo JavaScript) */
+.tabela-horarios tbody tr.hoje {
+  background-color: var(--fundo-alt);
+}
+
+/* Pseudoelemento: etiqueta "hoje" ao lado do nome do dia */
+.tabela-horarios tr.hoje th::after {
+  content: "hoje";
+  margin-left: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--ipe);
+  color: #1d1d1f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* Aviso "Aberto agora" (verde) ou "Fechado" (vermelho) */
+.status-loja {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.status-loja[hidden] {
+  display: none;
+}
+
+/* Pseudoelemento: bolinha na mesma cor do texto */
+.status-loja::before {
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-loja.aberto {
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+
+.status-loja.aberto::before {
+  animation: piscar 2s ease-in-out infinite;
+}
+
+.status-loja.fechado {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0.3;
+  }
+}
+
 address {
   margin-bottom: 1rem;
   font-style: normal;
@@ -879,28 +1250,61 @@ address {
   color: var(--texto-suave);
 }
 
+/* Mapa: o iframe preenche a caixa arredondada */
+.mapa {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  background-color: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.mapa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* No tema escuro, inverte as cores do mapa para ele não ficar claro demais */
+[data-tema="escuro"] .mapa iframe {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+
 
 /* ---------- 10. Rodapé ---------- */
 .rodape {
-  padding: 3rem 0 2rem;
+  padding: 4.5rem 0 5.5rem; /* espaço extra embaixo para o botão do WhatsApp */
   border-top: 1px solid var(--borda);
-  background-color: var(--fundo-alt);
+  background-color: var(--fundo);
   color: var(--texto-suave);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
-.rodape-colunas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2rem;
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1fr;
+  gap: 2.5rem;
+}
+
+.rodape-marca .marca {
+  font-size: 1.35rem;
+}
+
+.rodape-marca p {
+  max-width: 30ch;
+  margin: 1rem 0 1.5rem;
 }
 
 .rodape h2 {
-  margin-bottom: 0.6rem;
+  margin-bottom: 1.1rem;
   color: var(--texto);
-  font-size: 0.95rem;
-  letter-spacing: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .rodape ul {
@@ -910,23 +1314,334 @@ address {
 }
 
 .rodape li {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.6rem;
 }
 
-.creditos-final {
-  margin: 2.5rem 0 0;
-  padding-top: 1.25rem;
+.rodape li a {
+  color: var(--texto-suave);
+}
+
+.rodape li a:hover {
+  color: var(--texto);
+}
+
+.rodape-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--borda);
   font-size: 0.8rem;
 }
 
+.rodape-base p {
+  max-width: 70ch;
+  margin: 0;
+}
 
-/* ---------- 11. Responsividade ---------- */
+.voltar-topo {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ---------- 11. Carrinho lateral ---------- */
+
+/* Fundo escurecido atrás do carrinho */
+.fundo-carrinho {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  /* ao fechar, só fica invisível depois que a animação termina */
+  transition: opacity 0.3s, visibility 0s 0.3s;
+}
+
+.fundo-carrinho.aberto {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s;
+}
+
+/* Painel fixo na lateral direita: fica fora da tela até receber a classe "aberto" */
+.carrinho {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  height: 100%;
+  background-color: var(--superficie);
+  box-shadow: var(--sombra-forte);
+  transform: translateX(100%);
+  visibility: hidden;
+  /* ao fechar, só fica invisível depois que o painel sai da tela */
+  transition: transform 0.35s ease, visibility 0s 0.35s;
+}
+
+.carrinho.aberto {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.35s ease;
+}
+
+.carrinho-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.carrinho-topo h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.lista-pedido {
+  flex: 1; /* ocupa o espaço que sobra e ganha rolagem própria */
+  margin: 0;
+  padding: 0.25rem 1.5rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.pedido-vazio {
+  padding: 2rem 0;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.item-carrinho {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: start;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.item-carrinho img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.item-carrinho p {
+  margin: 0;
+}
+
+.item-nome {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.item-preco {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+.item-total {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.item-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.btn-qtd {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--texto);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-qtd:hover {
+  background-color: var(--fundo-alt);
+}
+
+.item-qtd {
+  min-width: 1.6em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-remover {
+  margin-left: 0.4rem;
+  padding: 0.2rem 0.4rem;
+  border: none;
+  background-color: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-remover:hover {
+  color: var(--erro);
+}
+
+.carrinho-base {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--borda);
+}
+
+.carrinho-base .btn {
+  margin-top: 0.75rem;
+}
+
+.totais {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0;
+  margin: 0;
+}
+
+.totais dt {
+  color: var(--texto-suave);
+}
+
+.totais dd {
+  margin: 0;
+  padding-left: 1rem;
+  text-align: right;
+}
+
+.totais .total {
+  margin-top: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--borda);
+  color: var(--texto);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.aviso-desconto {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  color: var(--sucesso);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.carrinho-base .mensagem {
+  margin-top: 0.5rem;
+}
+
+
+/* ---------- 12. Login e botão flutuante do WhatsApp ---------- */
+
+/* Painel pequeno que abre abaixo do ícone de pessoa */
+.painel-login {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 110;
+  width: min(320px, 100%);
+  padding: 1.5rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  background-color: var(--superficie);
+  box-shadow: var(--sombra-forte);
+  animation: surgir-painel 0.2s ease-out;
+}
+
+@keyframes surgir-painel {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.painel-titulo {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.painel-login .dica {
+  margin: 0.9rem 0 0;
+}
+
+/* Botão redondo fixo no canto inferior direito da tela */
+.whats-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--whats);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.whats-flutuante:hover {
+  background-color: var(--whats-hover);
+  transform: scale(1.08);
+}
+
+/* Pseudoelemento: etiqueta que aparece ao lado do botão no hover/focus */
+.whats-flutuante::after {
+  content: "Chamar no WhatsApp";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--superficie);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.whats-flutuante:hover::after,
+.whats-flutuante:focus::after {
+  opacity: 1;
+}
+
+
+/* ---------- 13. Responsividade ---------- */
 
 /* Computadores grandes */
 @media (min-width: 1280px) {
-  .hero {
-    padding-top: 7rem;
+  .intro-texto {
+    font-size: 2.15rem;
   }
 }
 
@@ -936,8 +1651,31 @@ address {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .vitrine {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .menu {
     gap: 0.25rem 1.2rem;
+  }
+
+  /* O botão de tema vira só um ícone redondo; o texto continua
+     disponível para leitores de tela e na dica do botão (title) */
+  .btn-tema {
+    width: 38px;
+    padding: 0;
+  }
+
+  .texto-tema {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .rodape-grade {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -947,7 +1685,7 @@ address {
     position: static; /* no celular o menu ocupa duas linhas, então não fica fixo */
   }
 
-  /* Marca e botão de tema na 1ª linha, menu na 2ª linha */
+  /* Marca e ícones na 1ª linha, menu na 2ª linha */
   .topo-conteudo {
     flex-wrap: wrap;
     padding: 0.6rem 0;
@@ -971,15 +1709,12 @@ address {
   }
 
   .hero {
-    padding: 3.5rem 0 3rem;
+    min-height: 80vh;
+    padding: 4rem 0 6.5rem;
   }
 
-  .botoes-hero {
-    margin-bottom: 2.5rem;
-  }
-
-  .hero-imagem {
-    aspect-ratio: 4 / 3;
+  .intro {
+    padding-top: 4rem;
   }
 
   .sobre-layout {
@@ -996,9 +1731,34 @@ address {
     gap: 1rem;
   }
 
-  .pedido-layout,
+  /* Vitrine: o cartão alto passa a ocupar a largura toda, como o último */
+  .vitrine {
+    grid-auto-rows: 260px;
+    gap: 1rem;
+  }
+
+  .combo-alto {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+
+  .passos {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
   .visite-layout {
     grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .mapa {
+    min-height: 320px;
+  }
+
+  /* Em telas de toque não há hover: a etiqueta do WhatsApp some */
+  .whats-flutuante::after {
+    display: none;
   }
 }
 
@@ -1008,8 +1768,18 @@ address {
     width: min(1100px, 100% - 2rem);
   }
 
-  .grade-produtos {
+  .grade-produtos,
+  .vitrine {
     grid-template-columns: 1fr;
+  }
+
+  .combo-alto,
+  .combo-largo {
+    grid-column: auto;
+  }
+
+  .combo-alto h3 {
+    font-size: 1.7rem;
   }
 
   .filtros {
@@ -1031,10 +1801,6 @@ address {
     padding: 0.45rem 0.8rem;
   }
 
-  .botoes-hero .btn-primario {
-    width: 100%;
-  }
-
   .painel {
     padding: 1.4rem;
   }
@@ -1043,30 +1809,48 @@ address {
     padding: 1.5rem;
   }
 
-  .rodape-colunas {
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
   .tabela-horarios th,
   .tabela-horarios td {
     padding: 0.75rem;
   }
+
+  .rodape-grade {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .whats-flutuante {
+    right: 14px;
+    bottom: 14px;
+    width: 54px;
+    height: 54px;
+  }
 }
 
 
-/* ---------- 12. Impressão ---------- */
+/* ---------- 14. Impressão ---------- */
 @media print {
   /* Oculta navegação e elementos interativos */
   .topo nav,
-  .btn-tema,
+  .acoes-topo,
+  .painel-login,
   .botoes-hero,
   .filtros,
   .contador-resultado,
   .sem-resultado,
   .btn-adicionar,
-  .secao-pedido,
-  .sobre-imagem {
+  .secao-vitrine,
+  .sobre-imagem,
+  .mapa,
+  .status-loja,
+  .tabela-horarios tr.hoje th::after,
+  .endereco .link-seta,
+  .rodape nav,
+  .btn-whats,
+  .voltar-topo,
+  .carrinho,
+  .fundo-carrinho,
+  .whats-flutuante {
     display: none;
   }
 
@@ -1080,7 +1864,9 @@ address {
   h2,
   h3,
   .marca,
-  .gradiente {
+  .eyebrow,
+  .gradiente,
+  .realce {
     color: #000000;
   }
 
@@ -1096,16 +1882,31 @@ address {
   }
 
   .hero {
+    min-height: 0;
     padding: 1rem 0;
+    background: none;
+    color: #000000;
   }
 
-  .hero::before {
+  .hero::before,
+  .hero-fundo,
+  .rolar {
     display: none;
   }
 
-  .hero-imagem {
-    max-height: 6cm;
-    box-shadow: none;
+  .hero h1 {
+    color: #000000;
+    filter: none;
+    animation: none;
+  }
+
+  .intro {
+    padding: 0.5rem 0;
+  }
+
+  .intro-texto {
+    color: #000000;
+    font-size: 12pt;
   }
 
   .secao,
@@ -1114,7 +1915,8 @@ address {
     background: none;
   }
 
-  .sobre-layout {
+  .sobre-layout,
+  .visite-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1140,7 +1942,8 @@ address {
     border: 1px solid #000000;
   }
 
-  .tabela-horarios {
+  .tabela-horarios,
+  .painel {
     box-shadow: none;
   }
 
@@ -1152,7 +1955,8 @@ address {
   }
 
   .rodape h2,
-  .rodape a {
+  .rodape a,
+  .rodape li a {
     color: #000000;
   }
 }
