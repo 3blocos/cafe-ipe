@@ -53,25 +53,29 @@ cafe-ipe/
 | Estrutura semântica | `header`, `nav`, `main`, `section`, `article`, `aside` (carrinho), `footer`, `address`, `ol`/`ul`, `table` com `caption` e `th scope` |
 | Títulos | um `h1` (abertura), `h2` por seção e `h3` nos cartões |
 | Textos alternativos e rótulos | todas as `img` têm `alt`; campos com `<label for>`; botões só com ícone têm `aria-label`; o mapa (`iframe`) tem `title` |
-| CSS externo e seletores | `css/style.css`; seletores de elemento (`body`, `label`), classe (`.card`), combinador de filho (`.menu > li > a`, `.card-corpo > p`), seletores de atributo (`input[type="number"]`, `section[id]`, `.card[hidden]`, `[data-tema="escuro"]`) |
+| CSS externo e seletores | `css/style.css`; seletores de elemento (`body`, `label`), classe (`.card`), combinador de filho (`.menu > li > a`, `.card-corpo > p`), seletores de atributo (`input[type="text"]`, `section[id]`, `.card[hidden]`, `[data-tema="escuro"]`) |
 | Identidade visual | variáveis em `:root` (caramelo/café e amarelo-ipê), fonte do sistema nos textos e fonte serifada itálica nos rótulos das seções, mesmo padrão de cartões e botões em todo o site |
 | Box model | `box-sizing: border-box` global, `.container`, margens/paddings padronizados |
 | Flexbox | cabeçalho, menu e ícones do topo, abertura, diferenciais da seção “Sobre”, filtros, rodapé do cartão, cartões da vitrine, carrinho lateral |
 | Grid | `.grade-produtos` (4 → 3 → 2 → 1 colunas), `.vitrine` (mosaico: um cartão ocupa 2 linhas e outro 2 colunas), `.sobre-layout`, `.passos`, `.visite-layout`, `.rodape-grade`, itens do carrinho |
 | Responsividade | media queries em 1280px, 1024px, 768px e 480px (testado em 360, 480, 600, 768, 800, 1024, 1100 e 1280px, sem rolagem horizontal) |
-| Estados e pseudoelementos | `:hover` e `:focus` em links, botões e campos; `::before` no véu da abertura, no degradê dos combos, na seta de rolar, nos números dos passos e na bolinha do aviso de horário; `::after` no menu, no link “Ver os combos ›”, na etiqueta “hoje” da tabela e na etiqueta do botão do WhatsApp |
-| Posicionamento | `position: sticky` no cabeçalho; `absolute` no selo dos cartões, nas fotos de fundo (abertura e combos) e no painel de login; `fixed` no carrinho lateral e no botão do WhatsApp |
+| Estados e pseudoelementos | `:hover` e `:focus` em links, botões e campos; `::before` no véu da abertura, no degradê dos combos, na seta de rolar, nos números dos passos e na bolinha do aviso de horário e nas estrelas da tela do enigma; `::after` no menu, na chamada do enigma, no link “Ver os combos ›”, na etiqueta “hoje” da tabela e na etiqueta do botão do WhatsApp |
+| Posicionamento | `position: sticky` no cabeçalho; `absolute` no selo dos cartões, nas fotos de fundo (abertura e combos) e no painel de login; `fixed` no carrinho lateral, no botão do WhatsApp e na tela do enigma |
 | Impressão | `@media print` oculta menu, ícones, filtros, vitrine, mapa, carrinho e botão do WhatsApp, e imprime o cardápio completo em 2 colunas |
 
 ### Nota 3 — JavaScript (`js/main.js`)
-**Funcionalidades:** filtro do cardápio, carrinho lateral com cálculo do total, vitrine de combos, login de demonstração com validação, aviso “Aberto agora / Fechado”, troca de tema e abertura interativa.
+**Funcionalidades:** filtro do cardápio, carrinho lateral com cálculo do total, vitrine de combos, login de demonstração com validação, aviso “Aberto agora / Fechado”, enigma da casa, troca de tema e abertura interativa.
 
 | Critério | Como foi atendido |
 |---|---|
-| Evento | `click` (categorias, “Adicionar” dos cartões e dos combos, ícones do topo, `+`/`−`, “Remover”, “Finalizar”, tema), `input` na busca, `submit` no login, `mousemove` na abertura, `keydown` (tecla Esc fecha o carrinho e o login) |
-| Lógica | condições do filtro (categoria + texto); soma do carrinho com repetição (`for...of`); desconto de 10% a partir de R$ 50,00; limite de 20 unidades por item; preço de cada combo calculado a partir dos itens (`data-itens`); validação de e-mail e senha; comparação do dia e da hora atuais com a tabela de horários; montagem do texto do pedido para o WhatsApp |
-| Atualização da página | cartões mostrados/ocultados e contador “Mostrando X de 8 itens”; itens do carrinho criados a partir de um `<template>`; totais e bolinha de quantidade no ícone do carrinho; mensagens de erro e sucesso na própria página; inicial do nome no ícone após o login; aviso verde/vermelho de horário e etiqueta “hoje” na tabela; texto/ícone do botão de tema |
-| Funcionamento | pode ser usado várias vezes; trata limite por item (também nos combos), carrinho vazio ao finalizar ou limpar, busca sem resultado, e-mail vazio ou inválido e senha curta; o aviso de horário é recalculado a cada minuto |
+| Evento | `click` (categorias, “Adicionar” dos cartões e dos combos, ícones do topo, `+`/`−`, “Remover”, “Finalizar”, tema), `input` na busca, `submit` no login e no enigma, `mousemove` na abertura, `keydown` (tecla Esc fecha o carrinho e o login) |
+| Lógica | condições do filtro (categoria + texto); soma do carrinho com repetição (`for...of`); desconto de 10% a partir de R$ 50,00; limite de 20 unidades por item; preço de cada combo calculado a partir dos itens (`data-itens`); validação de e-mail e senha; comparação do dia e da hora atuais com a tabela de horários; conferência da resposta do enigma e do valor do carrinho; montagem do texto do pedido para o WhatsApp |
+| Atualização da página | cartões mostrados/ocultados e contador “Mostrando X de 8 itens”; itens do carrinho criados a partir de um `<template>`; totais e bolinha de quantidade no ícone do carrinho; mensagens de erro e sucesso na própria página; inicial do nome no ícone após o login; aviso verde/vermelho de horário e etiqueta “hoje” na tabela; pista e tela de surpresa do enigma; texto/ícone do botão de tema |
+| Funcionamento | pode ser usado várias vezes; trata limite por item (também nos combos), carrinho vazio ao finalizar ou limpar, busca sem resultado, e-mail vazio ou inválido, senha curta e resposta do enigma vazia, que não é número ou errada; o aviso de horário é recalculado a cada minuto |
+
+## Enigma da casa
+
+O site tem um enigma, em homenagem ao livro *O Guia do Mochileiro das Galáxias*, de Douglas Adams. A chamada fica na abertura, a pergunta fica no rodapé e a surpresa aparece para quem descobre o que fazer com a resposta. A solução não está neste arquivo.
 
 ## WhatsApp
 

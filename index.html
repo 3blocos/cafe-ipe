@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-tema="claro">
 <head>
+  <!-- Não entre em pânico. A pergunta está no rodapé; a resposta, no carrinho. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Café Ipê: cafeteria artesanal em Sinop-MT. Veja o cardápio, filtre os itens e monte seu pedido.">
@@ -91,6 +92,12 @@
       <img class="hero-fundo" src="img/hero.jpg" alt="Mesa de cafeteria com xícaras de café com leite decoradas com desenhos na espuma e vasos de plantas" width="1600" height="1000">
 
       <div class="container hero-conteudo">
+        <!-- Chamada do enigma da casa: leva até a pergunta, no rodapé -->
+        <a href="#enigma" class="chamada-enigma">
+          <span class="chamada-numero">42</span>
+          Ache o 42 e ganhe uma surpresa
+        </a>
+
         <h1 aria-label="Café de verdade. Feito na hora.">
           Café de verdade.<br>
           <span class="gradiente frase-rotativa" id="frase-rotativa" aria-hidden="true">Feito na hora.</span>
@@ -487,6 +494,24 @@
         </div>
       </div>
 
+      <!-- Enigma da casa: homenagem ao livro "O Guia do Mochileiro das Galáxias", de Douglas Adams -->
+      <section class="enigma" id="enigma" aria-labelledby="titulo-enigma">
+        <div>
+          <h2 id="titulo-enigma">Enigma da casa</h2>
+          <p class="enigma-pergunta">Qual é a resposta para a vida, o universo e tudo mais?</p>
+        </div>
+
+        <form class="enigma-form" id="form-enigma" novalidate>
+          <div class="campo">
+            <label for="resposta-enigma">Sua resposta</label>
+            <input type="text" id="resposta-enigma" name="resposta" inputmode="numeric" autocomplete="off" placeholder="Um número">
+          </div>
+          <button type="submit" class="btn btn-secundario">Responder</button>
+        </form>
+
+        <p class="mensagem" id="mensagem-enigma" role="status" aria-live="polite"></p>
+      </section>
+
       <div class="rodape-base">
         <p>
           © 2026 Café Ipê · Projeto acadêmico fictício — Introdução ao Desenvolvimento Web · UNEMAT · 2026.2.
@@ -531,6 +556,43 @@
       <button type="button" class="btn btn-secundario btn-bloco" id="limpar-pedido">Limpar carrinho</button>
     </div>
   </aside>
+
+  <!-- ========== SURPRESA DO ENIGMA ========== -->
+  <!-- Tela de galáxia: o JavaScript mostra quando o carrinho soma exatamente R$ 42,00 -->
+  <div class="galaxia" id="galaxia" role="dialog" aria-modal="true" aria-labelledby="titulo-galaxia" hidden>
+    <!-- Céu: a espiral, a nave e os fogos de artifício ficam atrás do texto.
+         As faíscas dos fogos são criadas pelo JavaScript dentro desta div. -->
+    <div class="galaxia-ceu" id="galaxia-ceu" aria-hidden="true">
+      <div class="galaxia-espiral"></div>
+
+      <svg class="nave" viewBox="0 0 120 60">
+        <path class="nave-fogo" d="M22 30 L2 21 L11 30 L2 39 Z" fill="#f5b800"/>
+        <path d="M22 18 L8 5 L36 16 Z" fill="#c9c9d6"/>
+        <path d="M22 42 L8 55 L36 44 Z" fill="#c9c9d6"/>
+        <path d="M20 16 H70 Q104 18 116 30 Q104 42 70 44 H20 Q14 30 20 16 Z" fill="#f5f5f7"/>
+        <path d="M32 16 V44" stroke="#f0a54a" stroke-width="5"/>
+        <circle cx="78" cy="30" r="7" fill="#1b1035" stroke="#f5b800" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <div class="galaxia-conteudo">
+      <p class="galaxia-numero" aria-hidden="true">42</p>
+      <h2 id="titulo-galaxia">A resposta para a vida, o universo e tudo mais.</h2>
+      <p>
+        Você achou o 42 e ganhou <strong>42% de desconto</strong> neste pedido.
+        Não entre em pânico, e não esqueça a toalha.
+      </p>
+
+      <p class="galaxia-agradecimento">
+        Professor Ivan, obrigado pelo semestre e pela disciplina.
+        <strong>Até mais, e obrigado pelas aulas!</strong>
+        <span class="assinatura">Rafael Silva Torquato</span>
+      </p>
+
+      <button type="button" class="btn btn-primario" id="fechar-galaxia">Voltar ao carrinho</button>
+      <p class="galaxia-credito">Homenagem a “O Guia do Mochileiro das Galáxias”, de Douglas Adams.</p>
+    </div>
+  </div>
 
   <!-- Modelo de um item do carrinho (o JavaScript copia e preenche) -->
   <template id="modelo-item">

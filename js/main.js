@@ -9,6 +9,7 @@
    6. Vitrine de combos (um clique adiciona vários itens)
    7. Login de demonstração (com validação)
    8. Aviso "Aberto agora" / "Fechado", conforme o horário
+   9. Enigma da casa (formulário do rodapé + pedido de R$ 42,00)
    ========================================================== */
 
 
@@ -204,6 +205,12 @@ const LIMITE_POR_ITEM = 20;
 const VALOR_MINIMO_DESCONTO = 50;
 const PERCENTUAL_DESCONTO = 0.1; // 10%
 
+// Enigma da casa, em homenagem ao livro "O Guia do Mochileiro das Galáxias",
+// de Douglas Adams, em que a resposta para a vida, o universo e tudo mais é 42.
+// Aqui, um pedido de exatamente R$ 42,00 ganha 42% de desconto.
+const RESPOSTA_DO_ENIGMA = 42;
+const DESCONTO_DO_ENIGMA = 0.42; // 42%
+
 // Número do WhatsApp: 55 (Brasil) + DDD + número, só com dígitos.
 // Se trocar aqui, troque também nos dois links "wa.me" do index.html.
 const TELEFONE_WHATSAPP = '5566996763458';
@@ -226,6 +233,10 @@ const botoesAdicionar = document.querySelectorAll('.btn-adicionar');
 
 // Lista de itens do carrinho. Cada item: { id: 'espresso', quantidade: 2 }
 let pedido = [];
+
+// Lembra se o carrinho já estava em R$ 42,00, para a surpresa do enigma
+// aparecer só no momento em que o valor é atingido
+let enigmaEstavaResolvido = false;
 
 // Formata um número como moeda brasileira (ex.: 9.5 -> "R$ 9,50")
 function formatarMoeda(valor) {
@@ -326,8 +337,9 @@ function removerDoPedido(id) {
   mostrarMensagem(mensagemCarrinho, `${nome} foi removido do carrinho.`, 'sucesso');
 }
 
-// Soma os itens e aplica a regra de desconto:
-// 10% para pedidos a partir de R$ 50,00
+// Soma os itens e aplica as regras de desconto:
+// - 10% para pedidos a partir de R$ 50,00
+// - 42% para um pedido de exatamente R$ 42,00 (enigma da casa)
 function calcularTotais() {
   let subtotal = 0;
   let quantidadeItens = 0;
@@ -337,8 +349,13 @@ function calcularTotais() {
     quantidadeItens += item.quantidade;
   }
 
+  // Compara em centavos (4200) para não depender das casas decimais
+  const enigmaResolvido = Math.round(subtotal * 100) === RESPOSTA_DO_ENIGMA * 100;
+
   let desconto = 0;
-  if (subtotal >= VALOR_MINIMO_DESCONTO) {
+  if (enigmaResolvido) {
+    desconto = subtotal * DESCONTO_DO_ENIGMA;
+  } else if (subtotal >= VALOR_MINIMO_DESCONTO) {
     desconto = subtotal * PERCENTUAL_DESCONTO;
   }
 
@@ -346,7 +363,8 @@ function calcularTotais() {
     subtotal: subtotal,
     desconto: desconto,
     total: subtotal - desconto,
-    quantidadeItens: quantidadeItens
+    quantidadeItens: quantidadeItens,
+    enigmaResolvido: enigmaResolvido
   };
 }
 
@@ -402,8 +420,13 @@ function atualizarPedido() {
   valorDesconto.textContent = totais.desconto > 0 ? '- ' + formatarMoeda(totais.desconto) : formatarMoeda(0);
   valorTotal.textContent = formatarMoeda(totais.total);
 
+  // A classe "enigma" dá destaque ao aviso quando o pedido custa R$ 42,00
+  avisoDesconto.classList.toggle('enigma', totais.enigmaResolvido);
+
   if (totais.subtotal === 0) {
     avisoDesconto.textContent = '';
+  } else if (totais.enigmaResolvido) {
+    avisoDesconto.textContent = 'R$ 42,00: a resposta para a vida, o universo e tudo mais! Você ganhou 42% de desconto. Não esqueça a toalha.';
   } else if (totais.desconto > 0) {
     avisoDesconto.textContent = 'Desconto de 10% aplicado!';
   } else {
@@ -415,6 +438,13 @@ function atualizarPedido() {
   contadorCarrinho.textContent = totais.quantidadeItens;
   contadorCarrinho.hidden = totais.quantidadeItens === 0;
   btnCarrinho.setAttribute('aria-label', `Abrir carrinho (${textoItens})`);
+
+  // Enigma da casa: se o carrinho acabou de chegar a R$ 42,00, mostra a
+  // surpresa um instante depois (tempo de o carrinho terminar de abrir)
+  if (totais.enigmaResolvido && !enigmaEstavaResolvido) {
+    setTimeout(mostrarSurpresaDoEnigma, 600);
+  }
+  enigmaEstavaResolvido = totais.enigmaResolvido;
 }
 
 // Evento de clique nos botões "Adicionar" dos cartões:
@@ -488,12 +518,20 @@ btnCarrinho.addEventListener('click', abrirCarrinho);
 btnFecharCarrinho.addEventListener('click', fecharCarrinho);
 fundoCarrinho.addEventListener('click', fecharCarrinho); // clique fora do carrinho
 
-// Tecla Esc fecha o carrinho e o painel de login
+// Tecla Esc fecha o que estiver aberto: primeiro a surpresa do enigma,
+// depois o carrinho e o painel de login
 document.addEventListener('keydown', function (evento) {
-  if (evento.key === 'Escape') {
-    fecharCarrinho();
-    fecharLogin();
+  if (evento.key !== 'Escape') {
+    return;
   }
+
+  if (!galaxia.hidden) {
+    fecharGalaxia();
+    return;
+  }
+
+  fecharCarrinho();
+  fecharLogin();
 });
 
 // Evento de clique em "Finalizar pelo WhatsApp":
@@ -788,6 +826,149 @@ function atualizarStatusLoja() {
 
 // Confere de novo a cada minuto, para o aviso virar na hora de abrir e de fechar
 setInterval(atualizarStatusLoja, 60000);
+
+
+/* ---------- 9. ENIGMA DA CASA ---------- */
+
+const formEnigma = document.getElementById('form-enigma');
+const campoEnigma = document.getElementById('resposta-enigma');
+const mensagemEnigma = document.getElementById('mensagem-enigma');
+
+// Evento de envio do formulário do rodapé: confere a resposta e dá uma pista
+formEnigma.addEventListener('submit', function (evento) {
+  evento.preventDefault();
+  campoEnigma.classList.remove('campo-invalido');
+
+  // Minúsculas, sem acentos e sem espaços nas pontas
+  const texto = normalizarTexto(campoEnigma.value);
+
+  if (texto === '') {
+    mostrarMensagem(mensagemEnigma, 'Digite a sua resposta. E não entre em pânico.', 'erro');
+    campoEnigma.classList.add('campo-invalido');
+    campoEnigma.focus();
+    return;
+  }
+
+  // Aceita o número em algarismos ou por extenso
+  let resposta = Number(texto.replace(',', '.'));
+  if (texto === 'quarenta e dois') {
+    resposta = RESPOSTA_DO_ENIGMA;
+  }
+
+  if (Number.isNaN(resposta)) {
+    mostrarMensagem(mensagemEnigma, 'A resposta é um número. Pense mais um pouco.', 'erro');
+    campoEnigma.classList.add('campo-invalido');
+    campoEnigma.focus();
+    return;
+  }
+
+  if (resposta < RESPOSTA_DO_ENIGMA) {
+    mostrarMensagem(mensagemEnigma, 'É mais do que isso. Um supercomputador levou milhões de anos nessa conta, então pode tentar de novo.', 'erro');
+    campoEnigma.focus();
+    return;
+  }
+
+  if (resposta > RESPOSTA_DO_ENIGMA) {
+    mostrarMensagem(mensagemEnigma, 'É menos do que isso. Tente de novo.', 'erro');
+    campoEnigma.focus();
+    return;
+  }
+
+  mostrarMensagem(
+    mensagemEnigma,
+    'Certo! Essa era a parte fácil. No Café Ipê, a resposta também é um preço: monte um carrinho que custe exatamente isso.',
+    'sucesso'
+  );
+});
+
+// --- Surpresa: tela de galáxia para quem monta um carrinho de R$ 42,00 ---
+
+const galaxia = document.getElementById('galaxia');
+const ceuGalaxia = document.getElementById('galaxia-ceu');
+const btnFecharGalaxia = document.getElementById('fechar-galaxia');
+
+const CORES_DOS_FOGOS = ['#f5b800', '#ffffff', '#ff7ab6', '#7fd4ff', '#b79bff', '#8dffb0'];
+const FAISCAS_POR_FOGO = 24;
+
+// Guarda o "relógio" que solta os fogos, para poder parar ao fechar a tela
+let temporizadorFogos = null;
+
+// Solta um fogo de artifício: várias faíscas saem do mesmo ponto,
+// cada uma numa direção, formando um círculo que se abre
+function soltarFogo() {
+  // Com a aba em segundo plano as animações ficam paradas e as faíscas
+  // não seriam removidas: melhor não criar nenhuma enquanto isso
+  if (document.hidden) {
+    return;
+  }
+
+  const x = 8 + Math.random() * 84; // posição horizontal, em % da tela
+  const y = 8 + Math.random() * 47; // posição vertical: só na metade de cima
+  const cor = CORES_DOS_FOGOS[Math.floor(Math.random() * CORES_DOS_FOGOS.length)];
+
+  for (let i = 0; i < FAISCAS_POR_FOGO; i++) {
+    // Divide a volta completa (2π) pelo número de faíscas
+    const angulo = (2 * Math.PI * i) / FAISCAS_POR_FOGO;
+    const distancia = 80 + Math.random() * 120; // em pixels
+
+    const faisca = document.createElement('span');
+    faisca.className = 'faisca';
+    faisca.style.left = x + '%';
+    faisca.style.top = y + '%';
+    faisca.style.color = cor;
+
+    // O CSS usa --dx e --dy para saber até onde a faísca vai
+    faisca.style.setProperty('--dx', Math.cos(angulo) * distancia + 'px');
+    faisca.style.setProperty('--dy', Math.sin(angulo) * distancia + 'px');
+
+    // Quando a animação termina, a faísca sai da página
+    faisca.addEventListener('animationend', function () {
+      faisca.remove();
+    });
+
+    ceuGalaxia.appendChild(faisca);
+  }
+}
+
+function abrirGalaxia() {
+  if (!galaxia.hidden) {
+    return; // já está aberta
+  }
+
+  galaxia.hidden = false;
+  btnFecharGalaxia.focus();
+
+  // Quem pediu menos animações no sistema vê a tela sem os fogos
+  if (!reduzirMovimento) {
+    soltarFogo();
+    temporizadorFogos = setInterval(soltarFogo, 900);
+  }
+}
+
+function fecharGalaxia() {
+  galaxia.hidden = true;
+
+  // Para os fogos e tira as faíscas que ainda estavam na tela
+  clearInterval(temporizadorFogos);
+  for (const faisca of ceuGalaxia.querySelectorAll('.faisca')) {
+    faisca.remove();
+  }
+
+  btnFecharCarrinho.focus(); // o carrinho continua aberto, com o desconto
+}
+
+// Chamada pelo carrinho (função atualizarPedido) quando o valor chega a R$ 42,00.
+// Confere de novo, porque o visitante pode ter mudado o pedido nesse meio-tempo.
+function mostrarSurpresaDoEnigma() {
+  if (calcularTotais().enigmaResolvido) {
+    abrirGalaxia();
+  }
+}
+
+btnFecharGalaxia.addEventListener('click', fecharGalaxia);
+
+// Recado para quem abre o console do navegador (tecla F12)
+console.log('Não entre em pânico. Existe um enigma no rodapé desta página.');
 
 
 /* ---------- ESTADO INICIAL DA PÁGINA ---------- */
