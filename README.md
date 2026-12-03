@@ -9,20 +9,17 @@ Projeto avaliativo da disciplina **FACET-SNP-319 – Introdução ao Desenvolvim
 - **Nome:** Café Ipê
 - **Objetivo:** apresentar uma cafeteria (fictícia) de Sinop-MT, mostrar o cardápio e permitir que o visitante filtre os itens, monte um carrinho e envie o pedido pelo WhatsApp.
 - **Público-alvo:** moradores, estudantes e trabalhadores de Sinop que procuram um lugar para tomar café, estudar ou fazer um lanche.
-- **Visual:** layout limpo e minimalista (muito espaço em branco, títulos grandes, cantos arredondados e menu translúcido), com tema claro e escuro. Todo o HTML, CSS e JavaScript foi escrito pela equipe, sem frameworks ou templates.
+- **Visual:** layout limpo e minimalista (muito espaço em branco, títulos grandes, cantos arredondados e menu translúcido), com tema claro e escuro. O site usa HTML, CSS e JavaScript próprios, sem frameworks ou templates prontos.
 
-> O café, o endereço, o telefone e o e-mail são fictícios. O login é só uma demonstração: não existe cadastro real e nenhum dado é enviado.
+> O café, o endereço e o e-mail são fictícios. O login é só uma demonstração: não existe cadastro real e nenhum dado é enviado.
 
 ## Integrantes e contribuições
 
+Projeto individual.
+
 | Integrante | Contribuição |
 |---|---|
-| Nome do Integrante 1 | Estrutura HTML semântica, textos, seleção das fotos, tabela de horários e mapa |
-| Nome do Integrante 2 | CSS: identidade visual, cabeçalho/menu (Flexbox), grade do cardápio e rodapé (Grid) |
-| Nome do Integrante 3 | CSS: responsividade (media queries), estados `:hover`/`:focus`, pseudoelementos, tema escuro e impressão |
-| Nome do Integrante 4 | JavaScript: filtro do cardápio, carrinho lateral, vitrine de combos, login de demonstração, aviso de aberto/fechado e troca de tema |
-
-> Substitua pelos nomes reais e ajuste as contribuições de acordo com o que cada pessoa fez.
+| Rafael Silva Torquato | Responsável por todo o projeto: estrutura HTML, estilos CSS, JavaScript, conteúdo, seleção das fotos e publicação |
 
 ## Como abrir o website
 
@@ -78,7 +75,7 @@ cafe-ipe/
 
 ## WhatsApp
 
-O botão flutuante, o botão do rodapé e o “Finalizar pelo WhatsApp” usam o número fictício `55 66 90000-0000`. Para usar um número real, troque:
+O botão flutuante, o botão do rodapé e o “Finalizar pelo WhatsApp” abrem uma conversa com o número de contato do projeto. Para trocar o número, altere:
 
 - a constante `TELEFONE_WHATSAPP` em `js/main.js`;
 - os dois links `https://wa.me/...` em `index.html`.
@@ -100,4 +97,4 @@ Fotos do [Unsplash](https://unsplash.com), usadas sob a [Licença Unsplash](http
 | `img/bolo-cenoura.jpg` | [@fernandostahelin](https://unsplash.com/@fernandostahelin) |
 | `img/brownie.jpg` | [@petitesweetsnz](https://unsplash.com/@petitesweetsnz) |
 
-O logotipo (`img/logo.svg`) e os ícones foram desenhados pela equipe.
+O logotipo (`img/logo.svg`) e os ícones são desenhos próprios do projeto, em SVG.

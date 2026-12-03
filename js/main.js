@@ -204,10 +204,9 @@ const LIMITE_POR_ITEM = 20;
 const VALOR_MINIMO_DESCONTO = 50;
 const PERCENTUAL_DESCONTO = 0.1; // 10%
 
-// Número fictício. Para usar de verdade, troque pelo número real:
-// 55 (Brasil) + DDD + número, só com dígitos. Troque também nos dois
-// links "wa.me" do index.html.
-const TELEFONE_WHATSAPP = '5566900000000';
+// Número do WhatsApp: 55 (Brasil) + DDD + número, só com dígitos.
+// Se trocar aqui, troque também nos dois links "wa.me" do index.html.
+const TELEFONE_WHATSAPP = '5566996763458';
 
 const carrinho = document.getElementById('carrinho');
 const fundoCarrinho = document.getElementById('fundo-carrinho');
