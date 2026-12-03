@@ -33,7 +33,7 @@
   --texto-no-destaque: #ffffff;
   --ipe: #f5b800;               /* amarelo do ipê (fundos e detalhes) */
   --amarelo-texto: #a86a00;     /* amarelo mais escuro, legível sobre fundo claro */
-  --whats: #128c7e;             /* verde do WhatsApp */
+  --whats: #0f8074;             /* verde do WhatsApp, escuro o bastante para texto branco */
   --whats-hover: #075e54;
   --sucesso: #1f7a3a;
   --sucesso-fundo: #e8f5ec;
